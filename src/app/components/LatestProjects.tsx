@@ -1,7 +1,7 @@
 import SectionHeading from "./SectionHeading";
 import ProjectCard from "./ProjectCard";
 import Reveal from "./Reveal";
-import { latestProjects } from "@/app/data/projects";
+import { fullStackProjects } from "@/app/data/projects";
 import { FiArrowUpRight } from "react-icons/fi";
 import { buttonArrow, projectGrid, sectionPadding } from "@/app/lib/styles";
 import { ButtonLink } from "./ui/Button";
@@ -16,14 +16,14 @@ export default function LatestProjects() {
         <SectionHeading
           eyebrow="Recent work"
           title="Latest projects"
-          description="A closer look at what I have been building most recently — three applications with live demos and source code."
+          description="A closer look at what I have been building most recently — three full-stack applications with live demos and source code."
           id="latest-projects-heading"
           className="mb-12"
         />
 
         {/* Same grid as /projects, so featured cards keep an identical size. */}
         <Reveal group className={projectGrid}>
-          {latestProjects.map((project) => (
+          {fullStackProjects.map((project) => (
             <ProjectCard key={project.slug} project={project} featured />
           ))}
         </Reveal>

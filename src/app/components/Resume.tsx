@@ -13,7 +13,7 @@ import {
 import type { IconType } from "react-icons";
 import { FaGithub, FaWhatsapp } from "react-icons/fa";
 import { GrLinkedinOption } from "react-icons/gr";
-import { latestProjects } from "@/app/data/projects";
+import { fullStackProjects } from "@/app/data/projects";
 import { ButtonLink } from "./ui/Button";
 import { buttonStyles, sectionPadding } from "@/app/lib/styles";
 
@@ -202,7 +202,7 @@ export default function Resume() {
               </p>
 
               <ul className="mt-5 flex flex-wrap gap-2">
-                <li className={statClass}>{latestProjects.length} projects</li>
+                <li className={statClass}>{fullStackProjects.length} projects</li>
                 <li className={statClass}>{totalSkills} skills</li>
                 <li className={statClass}>BSc in CSE</li>
               </ul>
@@ -355,7 +355,7 @@ export default function Resume() {
           {/* Selected projects */}
           <ResumeSection index="04" title="Selected Projects">
             <ul className="divide-y divide-line">
-              {latestProjects.map((project) => (
+              {fullStackProjects.map((project) => (
                 <li
                   key={project.slug}
                   className="py-5 first:pt-0 last:pb-0 print:break-inside-avoid"

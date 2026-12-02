@@ -33,6 +33,61 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: "mentorlagbe",
+    name: "MentorLagbe",
+    alternateName: "Online Tuition Management Platform",
+    tagline:
+      "A full-stack tuition platform where students find and apply for tuitions, tutors manage applications, and admins run the platform.",
+    summary:
+      "A full-stack online tuition management platform that connects students, tutors, and guardians with role-based dashboards, applications, bookmarks, and admin controls.",
+    overview:
+      "MentorLagbe is a full-stack online tuition management platform built with the Next.js App Router and a separate Express.js API. Students browse approved tuition listings, search and filter them by class, subject, location, and tuition type, open tuition details, submit applications, track their status, and bookmark the listings they want to keep. Tutors explore the same opportunities and manage the applications they send, while administrators manage users, roles, and tuition listings. Better Auth handles authentication and sessions, role-based access control gates each dashboard, and MongoDB stores users, tuitions, applications, bookmarks, and payment records.",
+    problem:
+      "Tuition search still runs through scattered posts, phone calls, and informal contacts, which makes listings hard to compare and applications easy to lose track of. MentorLagbe puts approved listings, applications, bookmarks, and role-specific dashboards in one place so students, tutors, and admins each see only the work that belongs to them.",
+    features: [
+      "Browse approved tuition listings",
+      "Search and filter tuitions by class, subject, location, and tuition type",
+      "Individual tuition detail pages",
+      "Apply for available tuition opportunities",
+      "Track submitted application status",
+      "Bookmark favourite tuitions, with five on the free plan and unlimited on Student Pro",
+      "Role-based dashboards for students, tutors, and admins",
+      "Admin tools to manage users, roles, and tuition listings",
+      "Profile management for students and tutors",
+      "Better Auth email and password authentication",
+      "Protected dashboard routes with server-side session verification",
+      "Admin API secret for protected internal API requests",
+      "Separate Express.js REST API backed by MongoDB",
+      "Responsive layout for mobile, tablet, and desktop",
+    ],
+    tech: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Better Auth",
+      "REST API",
+      "Role-based Access Control",
+    ],
+    implementation:
+      "Split across two repositories: a Next.js App Router frontend that holds the public browse-tuitions routes, the student, tutor, and admin dashboards, and the authentication integration, and an Express.js backend that owns the API and database operations. The frontend reads and writes listings, applications, bookmarks, and admin actions through the REST API, signs protected internal requests with an admin API secret kept on the server, and verifies the session before a dashboard route renders. Better Auth manages email and password sign-in and sessions, role-based access control decides which dashboard a user can reach, and MongoDB holds the user, tuition, application, bookmark, and payment collections.",
+    decisions: [
+      "Kept the frontend and backend in separate repositories so the Next.js app and the Express API can be developed and deployed independently.",
+      "Used role-based access control with server-side session verification so student, tutor, and admin dashboards are gated by role rather than by being signed in alone.",
+      "Modelled tuitions, applications, bookmarks, and payments as separate MongoDB collections so the same listing data powers browsing, applications, and admin management.",
+      "Tied bookmark limits to the plan — five on the free tier, unlimited on Student Pro — so the free experience stays useful without being unlimited.",
+    ],
+    liveUrl: "https://mentor-lagbe-rouge.vercel.app/",
+    repoUrl: "https://github.com/asifdev62/MentorLagbe",
+    backendRepoUrl: "https://github.com/asifdev62/MentorLagbe-Server",
+    image: "/mentorlagbe.png",
+    imageWidth: 1890,
+    imageHeight: 858,
+  },
+  {
     slug: "booknook",
     name: "BookNook",
     alternateName: "Book Management Platform",
@@ -320,16 +375,27 @@ export const projects: Project[] = [
   },
 ];
 
-/** Projects shown in the "Latest Projects" section, in order. */
-export const latestProjectSlugs = [
+/**
+ * The full-stack projects that pair a Next.js frontend with a separate
+ * backend repository, in display order. Used by the homepage "Latest
+ * projects" section, the resume, and the first /projects group.
+ */
+export const fullStackProjectSlugs = [
+  "mentorlagbe",
   "booknook",
   "wanderlust",
-  "bazar-dor",
 ] as const;
 
-export const latestProjects: Project[] = latestProjectSlugs
+export const fullStackProjects: Project[] = fullStackProjectSlugs
   .map((slug) => projects.find((project) => project.slug === slug))
   .filter((project): project is Project => project !== undefined);
+
+const fullStackSlugSet = new Set<string>(fullStackProjectSlugs);
+
+/** Remaining projects, shown in their own group on /projects. */
+export const otherProjects: Project[] = projects.filter(
+  (project) => !fullStackSlugSet.has(project.slug),
+);
 
 export function getProject(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);
