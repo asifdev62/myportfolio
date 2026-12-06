@@ -13,7 +13,7 @@ import {
 import type { IconType } from "react-icons";
 import { FaGithub, FaWhatsapp } from "react-icons/fa";
 import { GrLinkedinOption } from "react-icons/gr";
-import { fullStackProjects } from "@/app/data/projects";
+import { latestProjects } from "@/app/data/projects";
 import { ButtonLink } from "./ui/Button";
 import { buttonStyles, sectionPadding } from "@/app/lib/styles";
 
@@ -90,15 +90,21 @@ const skillGroups = [
       "MongoDB",
       "REST API Integration",
       "Authentication",
+      "Stripe",
+      "Zod",
     ],
   },
   {
     title: "Tools & Workflow",
-    skills: ["Git", "GitHub", "VS Code"],
+    skills: ["Git", "GitHub", "VS Code", "Vercel"],
   },
   {
     title: "Other Skills",
-    skills: ["Responsive Web Design", "API Integration"],
+    skills: [
+      "Role-based Access Control",
+      "Responsive Web Design",
+      "API Integration",
+    ],
   },
 ];
 
@@ -202,19 +208,19 @@ export default function Resume() {
               </p>
 
               <ul className="mt-5 flex flex-wrap gap-2">
-                <li className={statClass}>{fullStackProjects.length} projects</li>
+                <li className={statClass}>{latestProjects.length} projects</li>
                 <li className={statClass}>{totalSkills} skills</li>
                 <li className={statClass}>BSc in CSE</li>
               </ul>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row print:hidden">
-                <ButtonLink href="/resume.pdf?v=2" external>
+                <ButtonLink href="/resume.pdf?v=3" external>
                   <FiEye aria-hidden="true" size={18} />
                   View resume
                 </ButtonLink>
 
                 <a
-                  href="/resume.pdf?v=2"
+                  href="/resume.pdf?v=3"
                   download="Asif-Ali-Resume.pdf"
                   className={buttonStyles({ variant: "secondary" })}
                 >
@@ -355,7 +361,7 @@ export default function Resume() {
           {/* Selected projects */}
           <ResumeSection index="04" title="Selected Projects">
             <ul className="divide-y divide-line">
-              {fullStackProjects.map((project) => (
+              {latestProjects.map((project) => (
                 <li
                   key={project.slug}
                   className="py-5 first:pt-0 last:pb-0 print:break-inside-avoid"

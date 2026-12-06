@@ -269,10 +269,13 @@ const skillGroups = [
   ],
   [
     "Backend Development",
-    "Node.js, Express.js, MongoDB, REST API Integration, Authentication",
+    "Node.js, Express.js, MongoDB, REST API Integration, Authentication, Stripe, Zod",
   ],
-  ["Tools & Workflow", "Git, GitHub, VS Code"],
-  ["Other Skills", "Responsive Web Design, API Integration"],
+  ["Tools & Workflow", "Git, GitHub, VS Code, Vercel"],
+  [
+    "Other Skills",
+    "Role-based Access Control, Responsive Web Design, API Integration",
+  ],
 ];
 
 for (const [label, value] of skillGroups) {
@@ -376,6 +379,15 @@ sectionTitle("04", "Selected Projects");
 
 const selectedProjects = [
   {
+    name: "HireLoop",
+    description:
+      "Full-stack job search platform where seekers apply for jobs, recruiters manage listings and applicants, and admins run the platform through role-based dashboards and Stripe subscriptions.",
+    live: "https://hireloop-ten-cyan.vercel.app/",
+    repo: "https://github.com/asifdev62/HireLoop",
+    backend: "https://github.com/asifdev62/Hireloop-Server",
+    tech: "Next.js · React · TypeScript · Tailwind CSS · Express.js · MongoDB · Better Auth · Stripe",
+  },
+  {
     name: "BookNook",
     description:
       "Full-stack book platform to discover books, browse organised categories, and view details, with JWT authentication and proxy-protected routes.",
@@ -383,15 +395,6 @@ const selectedProjects = [
     repo: "https://github.com/asifdev62/BookNook",
     backend: "https://github.com/asifdev62/BookNook-Server",
     tech: "Next.js · React · TypeScript · Tailwind CSS · Express.js · MongoDB · JWT",
-  },
-  {
-    name: "Wanderlust",
-    description:
-      "Full-stack travel platform to explore destinations by category, add new places, and manage travel bookings through an authenticated account.",
-    live: "https://wanderlust-gamma-pink.vercel.app/",
-    repo: "https://github.com/asifdev62/Wanderlust",
-    backend: "https://github.com/asifdev62/wanderlust-server",
-    tech: "Next.js · React · TypeScript · Tailwind CSS · Express.js · MongoDB · Better Auth",
   },
   {
     name: "Bazar Dor",

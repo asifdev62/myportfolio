@@ -33,6 +33,67 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: "hireloop",
+    name: "HireLoop",
+    alternateName: "Online Job Search Platform",
+    tagline:
+      "A full-stack job search platform where seekers find and apply for jobs, recruiters publish listings and review applicants, and admins run the platform.",
+    summary:
+      "A full-stack online job search platform that connects job seekers and recruiters with role-based dashboards, job applications, company profiles, and Stripe-powered premium subscriptions.",
+    overview:
+      "HireLoop is a full-stack job search platform built with the Next.js App Router and a separate Express.js API. Job seekers browse job listings, search and filter them, open job details, apply for positions, track application status, and manage their profile. Recruiters create a company profile, publish and edit job listings, and review the applicants who applied. Administrators manage users, roles, and job listings from a dedicated dashboard. Better Auth handles email and password authentication and sessions, role-based access control gates each dashboard, Stripe powers premium subscriptions, and MongoDB stores users, companies, jobs, applications, and payment records.",
+    problem:
+      "Job hunting and hiring are usually scattered across listings, inboxes, and spreadsheets, which makes applications easy to lose track of and harder for recruiters to review fairly. HireLoop puts job discovery, applications, company profiles, and recruiter review in one place, with role-based dashboards so seekers, recruiters, and admins each see only the work that belongs to them.",
+    features: [
+      "Browse available job opportunities",
+      "Search and filter jobs",
+      "Individual job detail pages",
+      "Apply for jobs online",
+      "Track submitted application status",
+      "Personal profile management for job seekers",
+      "Premium subscription features",
+      "Company profiles for recruiters",
+      "Create, edit, and delete job listings",
+      "View and manage applicants for posted jobs",
+      "Role-based dashboards for job seekers, recruiters, and admins",
+      "Admin tools to manage users, roles, and job listings",
+      "Better Auth email and password authentication",
+      "Protected dashboard routes with server-side authorization",
+      "Stripe payment processing for premium subscriptions",
+      "Separate Express.js REST API backed by MongoDB",
+      "Responsive layout for mobile, tablet, and desktop",
+    ],
+    tech: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Better Auth",
+      "Stripe",
+      "REST API",
+      "Role-based Access Control",
+      "Zod",
+    ],
+    implementation:
+      "Split across two repositories: a Next.js App Router frontend that holds the public job browsing routes, the job-seeker, recruiter, and admin dashboards, and the authentication and payment integration, and an Express.js backend that owns the API and database operations. The frontend reads and writes jobs, companies, applications, and admin actions through the REST API, verifies the session before a dashboard route renders, and starts Stripe checkout flows for premium plans. Better Auth manages sign-in and sessions, role-based access control decides which dashboard a user can reach, Express validates incoming payloads with Zod and stores records in MongoDB, and Stripe handles payments without card details ever reaching the application database.",
+    decisions: [
+      "Kept the frontend and backend in separate repositories so the Next.js app and the Express API can be developed and deployed independently.",
+      "Used role-based access control with server-side authorization so job-seeker, recruiter, and admin dashboards are gated by role rather than by being signed in alone.",
+      "Modelled users, companies, jobs, applications, and subscription records as separate MongoDB collections so the same data powers job discovery, applications, recruiter review, and admin management.",
+      "Used Stripe Checkout for premium subscriptions so payment processing is delegated to Stripe and sensitive card information never touches the application database.",
+      "Validated API payloads with Zod on the Express server so malformed requests are rejected before they reach MongoDB.",
+    ],
+    liveUrl: "https://hireloop-ten-cyan.vercel.app/",
+    repoUrl: "https://github.com/asifdev62/HireLoop",
+    backendRepoUrl: "https://github.com/asifdev62/Hireloop-Server",
+    image: "/hireloop.png",
+    imageWidth: 1879,
+    imageHeight: 870,
+  },
+  {
     slug: "mentorlagbe",
     name: "MentorLagbe",
     alternateName: "Online Tuition Management Platform",
@@ -377,16 +438,28 @@ export const projects: Project[] = [
 
 /**
  * The full-stack projects that pair a Next.js frontend with a separate
- * backend repository, in display order. Used by the homepage "Latest
- * projects" section, the resume, and the first /projects group.
+ * backend repository, in display order. Used by the resume and the first
+ * /projects group.
  */
 export const fullStackProjectSlugs = [
+  "hireloop",
   "mentorlagbe",
   "booknook",
   "wanderlust",
 ] as const;
 
 export const fullStackProjects: Project[] = fullStackProjectSlugs
+  .map((slug) => projects.find((project) => project.slug === slug))
+  .filter((project): project is Project => project !== undefined);
+
+/** The three newest builds featured on the homepage "Latest projects" section. */
+export const latestProjectSlugs = [
+  "hireloop",
+  "mentorlagbe",
+  "booknook",
+] as const;
+
+export const latestProjects: Project[] = latestProjectSlugs
   .map((slug) => projects.find((project) => project.slug === slug))
   .filter((project): project is Project => project !== undefined);
 

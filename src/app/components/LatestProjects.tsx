@@ -1,7 +1,7 @@
 import SectionHeading from "./SectionHeading";
 import ProjectCard from "./ProjectCard";
 import Reveal from "./Reveal";
-import { fullStackProjects } from "@/app/data/projects";
+import { latestProjects } from "@/app/data/projects";
 import { FiArrowUpRight } from "react-icons/fi";
 import { buttonArrow, projectGrid, sectionPadding } from "@/app/lib/styles";
 import { ButtonLink } from "./ui/Button";
@@ -23,7 +23,7 @@ export default function LatestProjects() {
 
         {/* Same grid as /projects, so featured cards keep an identical size. */}
         <Reveal group className={projectGrid}>
-          {fullStackProjects.map((project) => (
+          {latestProjects.map((project) => (
             <ProjectCard key={project.slug} project={project} featured />
           ))}
         </Reveal>

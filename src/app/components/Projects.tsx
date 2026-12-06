@@ -27,7 +27,7 @@ export default function Projects() {
               All <span className="italic text-accent">projects</span>
             </>
           }
-          description="Seven projects spanning tuition, books, travel, market data, news, fitness, and reading. Each one links to its live demo, source code, and a detailed case study."
+          description="Eight projects spanning hiring, tuition, books, travel, market data, news, fitness, and reading. Each one links to its live demo, source code, and a detailed case study."
           meta={[
             `${String(projects.length).padStart(2, "0")} projects`,
             `${String(fullStackProjects.length).padStart(2, "0")} full-stack`,
