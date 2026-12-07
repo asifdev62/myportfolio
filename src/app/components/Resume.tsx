@@ -14,11 +14,12 @@ import type { IconType } from "react-icons";
 import { FaGithub, FaWhatsapp } from "react-icons/fa";
 import { GrLinkedinOption } from "react-icons/gr";
 import { latestProjects } from "@/app/data/projects";
+import { site } from "@/app/data/site";
 import { ButtonLink } from "./ui/Button";
 import { buttonStyles, sectionPadding } from "@/app/lib/styles";
 
-const CONTACT_EMAIL = "asif62n@gmail.com";
-const CONTACT_PHONE = "01823059188";
+const CONTACT_EMAIL = site.email;
+const CONTACT_PHONE = site.phoneDisplay;
 
 const contactDetails = [
   {
@@ -52,19 +53,19 @@ interface SocialLink {
 const socials: SocialLink[] = [
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/asifali62",
+    href: site.socials.linkedin,
     Icon: GrLinkedinOption,
   },
   {
     label: "GitHub",
-    href: "https://github.com/asifdev62",
+    href: site.socials.github,
     Icon: FaGithub,
   },
   {
     label: "WhatsApp",
     ariaLabel: "Chat with me on WhatsApp",
     title: "Chat with me on WhatsApp",
-    href: "https://wa.me/8801823059188",
+    href: site.socials.whatsapp,
     Icon: FaWhatsapp,
   },
 ];
@@ -117,9 +118,9 @@ const strengths = [
 
 const education = {
   degree: "Bachelor of Science in Computer Science and Engineering",
-  detail: "BSc in CSE \u00b7 Asian University of Bangladesh",
+  detail: "BSc in CSE · Asian University of Bangladesh · Ongoing",
   description:
-    "My studies focus on the fundamentals of software engineering \u2014 programming, data structures, algorithms, and databases \u2014 which I apply directly in the full-stack web applications featured on this site.",
+    "Coursework in programming, data structures, algorithms, and databases — applied directly in the full-stack web applications featured on this site.",
 };
 
 const totalSkills = skillGroups.reduce(
@@ -214,14 +215,14 @@ export default function Resume() {
               </ul>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row print:hidden">
-                <ButtonLink href="/resume.pdf?v=3" external>
+                <ButtonLink href={site.resumePath} external>
                   <FiEye aria-hidden="true" size={18} />
                   View resume
                 </ButtonLink>
 
                 <a
-                  href="/resume.pdf?v=3"
-                  download="Asif-Ali-Resume.pdf"
+                  href={site.resumePath}
+                  download={site.resumeFileName}
                   className={buttonStyles({ variant: "secondary" })}
                 >
                   <FiDownload aria-hidden="true" size={18} />
@@ -244,7 +245,7 @@ export default function Resume() {
               </h2>
               <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-accent-soft px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">
                 <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
-                Full-Stack Web Developer
+                {site.role}
               </p>
             </div>
 
@@ -296,12 +297,11 @@ export default function Resume() {
           <ResumeSection index="01" title="Professional Summary">
             <div className="rounded-2xl border border-line border-l-2 border-l-accent bg-surface p-5 sm:p-6">
               <p className="text-sm leading-7 text-ink-soft sm:text-[15px] sm:leading-8">
-                Full-Stack Web Developer passionate about building modern,
-                responsive, and user-focused web applications. Experienced in
-                working with JavaScript, TypeScript, React.js, Next.js, Tailwind
-                CSS, API integration, and authentication. Focused on writing
-                clean, maintainable code and continuously improving development
-                skills through practical projects.
+                Full-stack software engineer who ships complete products:
+                responsive interfaces, REST APIs, authentication, and
+                deployment. Experienced with TypeScript, React, Next.js,
+                Node.js, Express, and MongoDB across eight deployed projects,
+                including role-based dashboards and Stripe subscriptions.
               </p>
 
               <ul className="mt-4 flex flex-wrap gap-1.5">
@@ -370,6 +370,10 @@ export default function Resume() {
                     <h3 className="text-base font-bold tracking-tight text-ink">
                       {project.name}
                     </h3>
+
+                    <span className="font-mono text-[10px] font-medium uppercase tracking-[0.13em] text-muted">
+                      {project.year}
+                    </span>
 
                     {project.alternateName ? (
                       <span className="text-xs font-medium text-accent">

@@ -25,7 +25,7 @@ const doc = new PDFDocument({
   info: {
     Title: "Asif Ali - Resume",
     Author: "Asif Ali",
-    Subject: "Full-Stack Web Developer Resume",
+    Subject: "Full-Stack Software Engineer Resume",
   },
 });
 
@@ -173,7 +173,7 @@ function syncResumeFooter() {
     .fontSize(7.8)
     .fillColor(MUTED)
     .text(
-      "Asif Ali  ·  Full-Stack Web Developer  ·  asif62n@gmail.com  ·  github.com/asifdev62",
+      "Asif Ali  ·  Full-Stack Software Engineer  ·  asif62n@gmail.com  ·  github.com/asifdev62",
       LEFT,
       ruleY + 5,
       { width: contentWidth, align: "center" },
@@ -211,7 +211,7 @@ doc
   .font("Helvetica-Bold")
   .fontSize(9.2)
   .fillColor(GREEN)
-  .text("FULL-STACK WEB DEVELOPER", textX, doc.y + 2, {
+  .text("FULL-STACK SOFTWARE ENGINEER", textX, doc.y + 2, {
     width: textWidth,
     characterSpacing: 1.1,
   });
@@ -255,7 +255,7 @@ doc.y += 4;
 paneledSection(
   "01",
   "Professional Summary",
-  "Full-Stack Web Developer passionate about building modern, responsive, and user-focused web applications. Experienced in working with JavaScript, TypeScript, React.js, Next.js, Tailwind CSS, API integration, and authentication. Focused on writing clean, maintainable code and continuously improving development skills through practical projects.",
+  "Full-stack software engineer who ships complete products: responsive interfaces, REST APIs, authentication, and deployment. Experienced with TypeScript, React, Next.js, Node.js, Express, and MongoDB across eight deployed projects, including role-based dashboards and Stripe subscriptions.",
 );
 
 // ---------------------------------------------------------------------------
@@ -316,7 +316,7 @@ const degreeHeight = doc.heightOfString(
 );
 doc.font("Helvetica-Bold").fontSize(8.6);
 const universityHeight = doc.heightOfString(
-  "BSC IN CSE  ·  ASIAN UNIVERSITY OF BANGLADESH",
+  "BSC IN CSE  ·  ASIAN UNIVERSITY OF BANGLADESH  ·  ONGOING",
   { width: educationTextWidth, characterSpacing: 0.7 },
 );
 doc.font("Helvetica").fontSize(9.9);
@@ -353,7 +353,7 @@ doc
   .fontSize(8.6)
   .fillColor(GREEN)
   .text(
-    "BSC IN CSE  ·  ASIAN UNIVERSITY OF BANGLADESH",
+    "BSC IN CSE  ·  ASIAN UNIVERSITY OF BANGLADESH  ·  ONGOING",
     LEFT + 12,
     educationY + 11 + degreeHeight + 4,
     { width: educationTextWidth, characterSpacing: 0.7 },

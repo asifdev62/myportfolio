@@ -1,36 +1,98 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Asif Ali — Portfolio
 
-## Getting Started
+Personal portfolio for Asif Ali, a full-stack software engineer in Dhaka. It
+presents eight deployed projects, the engineering decisions behind the flagship
+ones, a résumé, and a way to get in touch.
 
-First, run the development server:
+Live: set `NEXT_PUBLIC_SITE_URL` to your domain, or open the Vercel deployment.
+
+## Stack
+
+- **Framework** — Next.js 16 App Router, React 19, TypeScript
+- **Styling** — Tailwind CSS v4 through `@tailwindcss/turbopack` (no PostCSS or
+  Tailwind config file)
+- **Motion** — CSS keyframes plus a single `IntersectionObserver` wrapper;
+  fully neutralised under `prefers-reduced-motion`
+- **Icons** — `lucide-react` and `react-icons`
+- **Content** — typed data in `src/app/data/`, no CMS or database
+
+## Routes
+
+| Route | Purpose |
+| --- | --- |
+| `/` | Hero, flagship projects, experience timeline, capabilities, learning, CTA |
+| `/about` | Positioning, quick facts, education |
+| `/projects` | Full-stack and other projects, grouped |
+| `/projects/[slug]` | Case study: overview, problem, features, implementation, impact, decisions |
+| `/skills` | Primary stack plus grouped skills |
+| `/resume` | On-page résumé and PDF download |
+| `/contact` | Contact details, WhatsApp, and a server-validated form |
+| `/sitemap.xml`, `/robots.txt`, `/opengraph-image` | SEO and social previews |
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Useful scripts:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build      # production build
+npm run start      # serve the production build
+npm run lint       # eslint
+npm run typecheck  # next typegen && tsc --noEmit
+npm run resume     # regenerate public/resume.pdf from scripts/generate-resume.mjs
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Route types are generated; run `npm run typecheck` (which runs `next typegen`
+first) or `tsc` will fail on a clean checkout.
 
-## Learn More
+## Environment variables
 
-To learn more about Next.js, take a look at the following resources:
+Copy `.env.example` to `.env.local`:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Production | Canonical URL for metadata, sitemap, and robots |
+| `RESEND_API_KEY` | For email | Sends contact-form submissions through Resend |
+| `CONTACT_TO_EMAIL` | No | Inbox that receives submissions (defaults to the site email) |
+| `CONTACT_FROM_EMAIL` | No | Verified Resend sender (defaults to `onboarding@resend.dev`) |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+On Vercel, `VERCEL_PROJECT_PRODUCTION_URL` is used automatically when
+`NEXT_PUBLIC_SITE_URL` is not set. Without a Resend key, the contact form falls
+back to opening the visitor's email client with the message pre-filled.
 
-## Deploy on Vercel
+## Project structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```text
+src/app/
+  components/      one server component per section, plus shared UI
+  data/            projects.ts (projects) and site.ts (identity, contact, URL)
+  lib/             metadata helper, motion helper, shared style tokens
+  projects/[slug]/ case-study route
+  api/contact/     contact form handler (validation, honeypot, rate limit)
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Content lives in data files:
+
+- `src/app/data/projects.ts` — the eight projects, their tech, metrics, and
+  case-study copy. Case studies read from here.
+- `src/app/data/site.ts` — name, role, contact details, social URLs, and the
+  canonical site URL.
+
+## Editing content
+
+- **Projects:** add or edit an entry in `src/app/data/projects.ts`, then set
+  `fullStackProjectSlugs` / `latestProjectSlugs` for grouping.
+- **Screenshots:** place a real screenshot in `public/` and set `image`,
+  `imageWidth`, and `imageHeight` on the project.
+- **Résumé PDF:** edit `scripts/generate-resume.mjs` and run `npm run resume`.
+  It expects `public/my.png` and writes `public/resume.pdf`.
+
+## Deployment
+
+Deploy on Vercel. Set `NEXT_PUBLIC_SITE_URL` to the custom domain and add the
+Resend variables to enable email delivery. CI runs lint, typecheck, and build on
+every push and pull request.

@@ -5,7 +5,7 @@ import { buttonArrow } from "@/app/lib/styles";
 import { ButtonLink } from "./components/ui/Button";
 
 export const metadata: Metadata = {
-  title: "Page not found | Asif Ali",
+  title: "Page not found",
   description: "The page you are looking for could not be found.",
 };
 

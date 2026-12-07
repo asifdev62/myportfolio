@@ -1,6 +1,10 @@
 export interface Project {
   /** URL segment used by /projects/[slug]. */
   slug: string;
+  /** Year the project was last worked on, shown on cards and case studies. */
+  year: string;
+  /** What the author owned on the project. */
+  role: string;
   name: string;
   /** Optional secondary (e.g. Bengali) name. */
   alternateName?: string;
@@ -19,6 +23,12 @@ export interface Project {
   implementation: string;
   /** Notable technical decisions that are verifiable from the project. */
   decisions: string[];
+  /** Verifiable numbers shown in the case study's impact section. */
+  metrics?: { label: string; value: string }[];
+  /** The problems that took the most engineering effort. */
+  challenges?: string[];
+  /** The next engineering step the project would take. */
+  whatIdChange?: string;
   liveUrl: string;
   repoUrl: string;
   /** Set when the project's API/backend lives in a separate repository. */
@@ -34,6 +44,8 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: "hireloop",
+    year: "2026",
+    role: "Solo developer — data model, API, auth, payments, deployment",
     name: "HireLoop",
     alternateName: "Online Job Search Platform",
     tagline:
@@ -89,12 +101,27 @@ export const projects: Project[] = [
     liveUrl: "https://hireloop-ten-cyan.vercel.app/",
     repoUrl: "https://github.com/asifdev62/HireLoop",
     backendRepoUrl: "https://github.com/asifdev62/Hireloop-Server",
+    metrics: [
+      { label: "Role-based dashboards", value: "3" },
+      { label: "MongoDB collections", value: "5" },
+      { label: "Repositories", value: "2" },
+      { label: "Payments", value: "Stripe" },
+    ],
+    challenges: [
+      "Gating three dashboards by role on both the client and the Express API, so a signed-in user can never reach another role's data.",
+      "Keeping subscription state and card details out of the application database by delegating checkout to Stripe.",
+      "Validating every API payload before it reaches MongoDB, so malformed requests fail at the boundary.",
+    ],
+    whatIdChange:
+      "Add automated tests around the role checks and subscription transitions, then run lint, typecheck, and build in CI on every pull request.",
     image: "/hireloop.png",
     imageWidth: 1879,
     imageHeight: 870,
   },
   {
     slug: "mentorlagbe",
+    year: "2026",
+    role: "Solo developer — data model, API, auth, plans, deployment",
     name: "MentorLagbe",
     alternateName: "Online Tuition Management Platform",
     tagline:
@@ -144,12 +171,27 @@ export const projects: Project[] = [
     liveUrl: "https://mentor-lagbe-rouge.vercel.app/",
     repoUrl: "https://github.com/asifdev62/MentorLagbe",
     backendRepoUrl: "https://github.com/asifdev62/MentorLagbe-Server",
+    metrics: [
+      { label: "Role-based dashboards", value: "3" },
+      { label: "MongoDB collections", value: "5" },
+      { label: "Repositories", value: "2" },
+      { label: "Plans", value: "Free + Pro" },
+    ],
+    challenges: [
+      "Verifying the session before every dashboard route renders, with role checks repeated on the Express API rather than trusted from the client.",
+      "Tying bookmark limits to the active plan so the free experience stays useful without becoming unlimited.",
+      "Protecting internal API requests with a server-only secret that never reaches the browser.",
+    ],
+    whatIdChange:
+      "Cover the bookmark limits and role access with automated tests, and add a CI pipeline before the next feature lands.",
     image: "/mentorlagbe.png",
     imageWidth: 1890,
     imageHeight: 858,
   },
   {
     slug: "booknook",
+    year: "2026",
+    role: "Solo developer — frontend, JWT auth, route protection",
     name: "BookNook",
     alternateName: "Book Management Platform",
     tagline:
@@ -198,6 +240,8 @@ export const projects: Project[] = [
   },
   {
     slug: "wanderlust",
+    year: "2026",
+    role: "Solo developer — frontend, auth, token verification",
     name: "Wanderlust",
     alternateName: "Travel & Destination Booking Platform",
     tagline:
@@ -253,6 +297,8 @@ export const projects: Project[] = [
   },
   {
     slug: "bazar-dor",
+    year: "2026",
+    role: "Solo developer — interface, data presentation",
     name: "Bazar Dor",
     alternateName: "বাজার দর",
     tagline:
@@ -298,6 +344,8 @@ export const projects: Project[] = [
   },
   {
     slug: "bangla-news-24",
+    year: "2026",
+    role: "Solo developer — interface, auth, data presentation",
     name: "Bangla News 24",
     tagline:
       "A Bengali news platform for browsing articles by category with authenticated user accounts.",
@@ -345,6 +393,8 @@ export const projects: Project[] = [
   },
   {
     slug: "fitlog",
+    year: "2026",
+    role: "Solo developer — interface, client state, persistence",
     name: "FitLog",
     tagline:
       "A workout planner to build a daily plan, save routines for later, and track completion.",
@@ -392,6 +442,8 @@ export const projects: Project[] = [
   },
   {
     slug: "book-vibe",
+    year: "2026",
+    role: "Solo developer — interface, client state, charts",
     name: "Book Vibe",
     tagline:
       "A book discovery app to explore titles and organise reading lists and wishlists.",

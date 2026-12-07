@@ -32,7 +32,7 @@ export default function ProfilePortrait({
       <div className="relative aspect-[6/7] overflow-hidden rounded-3xl bg-surface-alt shadow-[0_30px_80px_-40px_rgba(20,22,16,0.5)]">
         <Image
           src="/portrait.jpg"
-          alt="Asif Ali, Full-Stack Web Developer"
+          alt="Asif Ali, full-stack software engineer"
           fill
           priority
           sizes="(min-width: 1024px) 440px, (min-width: 640px) 380px, 90vw"

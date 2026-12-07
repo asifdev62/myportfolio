@@ -6,6 +6,7 @@ import SectionHeading from "./SectionHeading";
 import Reveal from "./Reveal";
 import { ButtonLink } from "./ui/Button";
 import { buttonArrow, sectionPadding } from "@/app/lib/styles";
+import { site } from "@/app/data/site";
 
 interface SocialLink {
   label: string;
@@ -16,12 +17,12 @@ interface SocialLink {
 const socials: SocialLink[] = [
   {
     label: "GitHub",
-    href: "https://github.com/asifdev62",
+    href: site.socials.github,
     Icon: FaGithub,
   },
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/asifali62",
+    href: site.socials.linkedin,
     Icon: GrLinkedinOption,
   },
 ];
@@ -49,11 +50,11 @@ export default function ConnectCTA() {
               eyebrow="Let's connect"
               title={
                 <>
-                  Have a <span className="italic text-accent">Project</span> in
-                  Mind?
+                  Have a <span className="italic text-accent">role</span> or a
+                  project in mind?
                 </>
               }
-              description="I'm always interested in building meaningful web experiences and exploring new opportunities. Let's connect and create something great together."
+              description="I'm open to junior full-stack roles in Dhaka or remote, and to freelance work. If you're hiring or have something to build, I'd like to hear about it."
               id="connect-heading"
             />
 

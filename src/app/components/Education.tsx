@@ -46,13 +46,13 @@ export default function Education() {
                 </h3>
 
                 <p className="mt-1.5 text-sm font-semibold text-accent">
-                  BSc in CSE &middot; Asian University of Bangladesh
+                  BSc in CSE &middot; Asian University of Bangladesh &middot;
+                  Ongoing
                 </p>
 
                 <p className="mt-4 text-sm leading-7 text-muted sm:text-base">
-                  My studies focus on the fundamentals of software engineering —
-                  programming, data structures, algorithms, and databases —
-                  which I apply directly in the full-stack web applications
+                  Coursework in programming, data structures, algorithms, and
+                  databases — applied directly in the full-stack applications
                   featured on this site.
                 </p>
               </div>

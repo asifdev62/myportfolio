@@ -1,4 +1,5 @@
 import Banner from "./components/Banner";
+import Experience from "./components/Experience";
 import WhatIDo from "./components/WhatIDo";
 import LatestProjects from "./components/LatestProjects";
 import CurrentlyExploring from "./components/CurrentlyExploring";
@@ -8,8 +9,9 @@ export default function Home() {
   return (
     <div>
       <Banner />
-      <WhatIDo />
       <LatestProjects />
+      <Experience />
+      <WhatIDo />
       <CurrentlyExploring />
       <ConnectCTA />
     </div>

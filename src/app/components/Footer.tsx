@@ -3,6 +3,7 @@ import type { IconType } from "react-icons";
 import { FaGithub, FaWhatsapp } from "react-icons/fa";
 import { GrLinkedinOption } from "react-icons/gr";
 import CopyrightYear from "./CopyrightYear";
+import { site } from "@/app/data/site";
 
 const quickLinks = [
   { label: "About", href: "/about" },
@@ -23,19 +24,19 @@ interface SocialLink {
 const socials: SocialLink[] = [
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/asifali62",
+    href: site.socials.linkedin,
     Icon: GrLinkedinOption,
   },
   {
     label: "GitHub",
-    href: "https://github.com/asifdev62",
+    href: site.socials.github,
     Icon: FaGithub,
   },
   {
     label: "WhatsApp",
     ariaLabel: "Chat with me on WhatsApp",
     title: "Chat with me on WhatsApp",
-    href: "https://wa.me/8801823059188",
+    href: site.socials.whatsapp,
     Icon: FaWhatsapp,
   },
 ];
@@ -49,11 +50,11 @@ export default function Footer() {
             Asif Ali
           </p>
           <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-accent-soft">
-            Full-Stack Web Developer
+            {site.role}
           </p>
           <p className="mt-4 max-w-xs text-sm leading-7 text-white/50">
-            Building modern, responsive, and user-focused web applications with
-            clean code and thoughtful design.
+            Building full-stack applications end to end with TypeScript, React,
+            Next.js, and Node.js.
           </p>
         </div>
 
@@ -94,9 +95,7 @@ export default function Footer() {
               </a>
             ))}
           </div>
-          <p className="mt-4 text-sm text-white/50">
-            Mirpur, Dhaka, Bangladesh
-          </p>
+          <p className="mt-4 text-sm text-white/50">{site.location}</p>
         </div>
       </div>
 

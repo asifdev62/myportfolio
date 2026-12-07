@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import { SITE_URL, coreStack, site } from "./data/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,10 +22,53 @@ const instrumentSerif = Instrument_Serif({
   style: ["normal", "italic"],
 });
 
+const description =
+  "Portfolio of Asif Ali, a full-stack software engineer building end-to-end web applications with TypeScript, React, Next.js, Express, and MongoDB — including authentication, role-based access, and Stripe payments.";
+
 export const metadata: Metadata = {
-  title: "Asif Ali | Full-Stack Web Developer",
-  description:
-    "Portfolio of Asif Ali, a Full-Stack Web Developer building modern, responsive, and user-focused web applications with JavaScript, TypeScript, React.js, and Next.js.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${site.name} | ${site.role}`,
+    template: `%s | ${site.name}`,
+  },
+  description,
+  applicationName: `${site.name} — Portfolio`,
+  authors: [{ name: site.name, url: SITE_URL }],
+  creator: site.name,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    title: `${site.name} | ${site.role}`,
+    description,
+    siteName: site.name,
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${site.name} | ${site.role}`,
+    description,
+  },
+  robots: { index: true, follow: true },
+};
+
+/** Structured data so search engines can read the person behind the site. */
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  url: SITE_URL,
+  image: `${SITE_URL}/portrait.jpg`,
+  jobTitle: site.role,
+  email: `mailto:${site.email}`,
+  telephone: site.phone,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Dhaka",
+    addressCountry: "BD",
+  },
+  sameAs: [site.socials.github, site.socials.linkedin],
+  knowsAbout: [...coreStack, "REST APIs", "Authentication", "Stripe"],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -55,6 +99,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+        />
       </body>
     </html>
   );

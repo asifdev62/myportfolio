@@ -66,7 +66,7 @@ export default function ProjectCard({
               className="h-1.5 w-1.5 rounded-full bg-white/80"
             />
           ) : null}
-          {featured ? "Latest" : "Project"}
+          {featured ? "Latest" : project.year}
         </span>
       </div>
 

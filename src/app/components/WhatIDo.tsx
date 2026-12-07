@@ -60,13 +60,13 @@ export default function WhatIDo() {
     >
       <div className="mx-auto max-w-7xl">
         <SectionHeading
-          eyebrow="Capabilities"
+          eyebrow="How I work"
           title={
             <>
-              What I <span className="italic text-accent">do</span>
+              From interface <span className="italic text-accent">to API</span>
             </>
           }
-          description="I work across the stack — shaping responsive interfaces, building the APIs behind them, and connecting the two into reliable web applications."
+          description="I build the whole path a feature takes — the interface, the API, the data model, and the access rules around it."
           id="what-i-do-heading"
           className="mb-10"
         />

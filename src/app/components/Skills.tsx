@@ -4,6 +4,7 @@ import PageHeader from "./PageHeader";
 import Reveal from "./Reveal";
 import { ButtonLink } from "./ui/Button";
 import { buttonArrow, sectionPadding } from "@/app/lib/styles";
+import { coreStack } from "@/app/data/site";
 
 interface SkillCategory {
   title: string;
@@ -100,13 +101,32 @@ export default function Skills() {
               Tools I <span className="italic text-accent">work</span> with
             </>
           }
-          description="The technologies I use to design, build, and ship full-stack web applications."
+          description="The technologies I use to design, build, and ship full-stack web applications. The primary stack comes first; the rest is working knowledge."
           meta={[
+            `${String(coreStack.length).padStart(2, "0")} core`,
             `${String(categories.length).padStart(2, "0")} categories`,
             `${String(totalSkills).padStart(2, "0")} skills`,
-            "Frontend + backend",
           ]}
         />
+
+        <Reveal delay={80} className="mb-6">
+          <div className="flex flex-col gap-3 rounded-2xl border border-accent/20 bg-linear-to-b from-accent-soft/80 to-white p-5 sm:flex-row sm:items-center sm:gap-5">
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-accent">
+              Primary stack
+            </p>
+
+            <ul className="flex flex-wrap gap-2">
+              {coreStack.map((skill) => (
+                <li
+                  key={skill}
+                  className="rounded-lg border border-accent/25 bg-white px-3 py-1.5 text-sm font-semibold text-accent"
+                >
+                  {skill}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
 
         <Reveal group className="grid gap-4 md:grid-cols-2">
           {categories.map(({ title, description, Icon, skills }, index) => (

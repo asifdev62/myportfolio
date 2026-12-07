@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Contact from "@/app/components/Contact";
+import { pageMetadata } from "@/app/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Contact | Asif Ali",
+export const metadata: Metadata = pageMetadata({
+  title: "Contact",
   description:
-    "Contact Asif Ali, Full-Stack Web Developer, by email or phone, or connect on LinkedIn and GitHub.",
-};
+    "Contact Asif Ali, full-stack software engineer, by email, phone, or WhatsApp, or connect on LinkedIn and GitHub.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return <Contact />;

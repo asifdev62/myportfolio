@@ -7,11 +7,12 @@ import { FiArrowUpRight, FiMail, FiMapPin, FiPhone, FiSend } from "react-icons/f
 import { FaGithub, FaWhatsapp } from "react-icons/fa";
 import { GrLinkedinOption } from "react-icons/gr";
 import Reveal from "./Reveal";
-import { Button } from "./ui/Button";
+import { Button, ButtonLink } from "./ui/Button";
 import { sectionPadding } from "@/app/lib/styles";
+import { site } from "@/app/data/site";
 
-const CONTACT_EMAIL = "asif62n@gmail.com";
-const CONTACT_PHONE = "01823059188";
+const CONTACT_EMAIL = site.email;
+const CONTACT_PHONE = site.phoneDisplay;
 
 const channels = [
   {
@@ -45,19 +46,19 @@ interface SocialLink {
 const socials: SocialLink[] = [
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/asifali62",
+    href: site.socials.linkedin,
     Icon: GrLinkedinOption,
   },
   {
     label: "GitHub",
-    href: "https://github.com/asifdev62",
+    href: site.socials.github,
     Icon: FaGithub,
   },
   {
     label: "WhatsApp",
     ariaLabel: "Chat with me on WhatsApp",
     title: "Chat with me on WhatsApp",
-    href: "https://wa.me/8801823059188",
+    href: site.socials.whatsapp,
     Icon: FaWhatsapp,
   },
 ];
@@ -68,16 +69,30 @@ interface FormErrors {
   message?: string;
 }
 
+type StatusTone = "success" | "info" | "error";
+
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const statusToneClass: Record<StatusTone, string> = {
+  success: "border-accent/30 bg-accent-soft text-ink-soft",
+  info: "border-line bg-white text-ink-soft",
+  error: "border-red-300 bg-red-50 text-red-700",
+};
 
 export default function Contact() {
   const nameId = useId();
   const emailId = useId();
   const messageId = useId();
+  const companyId = useId();
 
   const [values, setValues] = useState({ name: "", email: "", message: "" });
+  const [company, setCompany] = useState("");
   const [errors, setErrors] = useState<FormErrors>({});
-  const [status, setStatus] = useState<string | null>(null);
+  const [status, setStatus] = useState<{
+    message: string;
+    tone: StatusTone;
+  } | null>(null);
+  const [submitting, setSubmitting] = useState(false);
 
   function update(field: keyof typeof values, value: string) {
     setValues((previous) => ({ ...previous, [field]: value }));
@@ -95,7 +110,16 @@ export default function Contact() {
     return next;
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  /** Opens the visitor's mail client with the message ready to send. */
+  function openMailto() {
+    const subject = encodeURIComponent(`Portfolio enquiry from ${values.name}`);
+    const body = encodeURIComponent(
+      `Name: ${values.name}\nEmail: ${values.email}\n\n${values.message}`,
+    );
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+  }
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const nextErrors = validate();
     setErrors(nextErrors);
@@ -105,17 +129,55 @@ export default function Contact() {
       return;
     }
 
-    // No backend is configured, so hand the message to the visitor's email
-    // client instead of pretending it was delivered.
-    const subject = encodeURIComponent(`Portfolio enquiry from ${values.name}`);
-    const body = encodeURIComponent(
-      `Name: ${values.name}\nEmail: ${values.email}\n\n${values.message}`,
-    );
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    setSubmitting(true);
 
-    setStatus(
-      "Your email app should now open with your message ready to send. If it doesn't, please email me directly.",
-    );
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...values, company }),
+      });
+
+      const result = (await response.json().catch(() => null)) as
+        | { ok?: boolean; configured?: boolean; error?: string }
+        | null;
+
+      if (response.ok && result?.ok) {
+        setValues({ name: "", email: "", message: "" });
+        setStatus({
+          message:
+            "Message sent. Thanks for reaching out — I usually reply within a day.",
+          tone: "success",
+        });
+        return;
+      }
+
+      if (result?.configured === false) {
+        openMailto();
+        setStatus({
+          message:
+            "Your email app should now open with the message ready to send. If it doesn't, please email me directly.",
+          tone: "info",
+        });
+        return;
+      }
+
+      setStatus({
+        message:
+          result?.error ??
+          "The message could not be sent. Please email me directly instead.",
+        tone: "error",
+      });
+    } catch {
+      openMailto();
+      setStatus({
+        message:
+          "I couldn't reach the server, so your email app should open instead. If it doesn't, please email me directly.",
+        tone: "info",
+      });
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   const inputBase =
@@ -200,6 +262,20 @@ export default function Contact() {
             ))}
           </ul>
 
+          <div className="mt-6">
+            <ButtonLink
+              href={site.socials.whatsapp}
+              external
+              className="w-full sm:w-auto"
+            >
+              <FaWhatsapp aria-hidden="true" size={18} />
+              Message me on WhatsApp
+            </ButtonLink>
+            <p className="mt-2 text-xs leading-5 text-muted">
+              Fastest way to reach me — usually replies the same day.
+            </p>
+          </div>
+
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <span className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-muted">
               Find me on
@@ -225,7 +301,7 @@ export default function Contact() {
               aria-hidden="true"
               className="h-1.5 w-1.5 rounded-full bg-accent"
             />
-            Available for opportunities
+            {site.availability}
           </p>
         </Reveal>
 
@@ -256,6 +332,20 @@ export default function Contact() {
             </div>
 
             <div className="space-y-5">
+              {/* Honeypot: hidden from people and assistive tech, filled by bots. */}
+              <div className="absolute -left-[9999px] top-0 h-px w-px overflow-hidden">
+                <label htmlFor={companyId}>Company</label>
+                <input
+                  id={companyId}
+                  name="company"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={company}
+                  onChange={(event) => setCompany(event.target.value)}
+                />
+              </div>
+
               <div>
                 <label
                   htmlFor={nameId}
@@ -349,17 +439,21 @@ export default function Contact() {
               </div>
             </div>
 
-            <Button type="submit" className="mt-6 w-full sm:w-auto">
+            <Button
+              type="submit"
+              className="mt-6 w-full sm:w-auto"
+              disabled={submitting}
+            >
               <FiSend aria-hidden="true" size={18} />
-              Submit message
+              {submitting ? "Sending…" : "Submit message"}
             </Button>
 
             {status ? (
               <p
                 role="status"
-                className="mt-4 rounded-xl border border-accent/20 bg-white p-4 text-sm leading-6 text-ink-soft"
+                className={`mt-4 rounded-xl border p-4 text-sm leading-6 ${statusToneClass[status.tone]}`}
               >
-                {status}
+                {status.message}
               </p>
             ) : null}
           </form>

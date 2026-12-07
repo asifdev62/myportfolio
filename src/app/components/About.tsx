@@ -13,7 +13,7 @@ import { buttonArrow, sectionPadding } from "@/app/lib/styles";
 const facts = [
   {
     label: "Role",
-    value: "Full-Stack Web Developer",
+    value: "Full-Stack Software Engineer",
     Icon: FiUser,
   },
   {
@@ -23,12 +23,12 @@ const facts = [
   },
   {
     label: "Core stack",
-    value: "React.js, Next.js, TypeScript",
+    value: "TypeScript, React.js, Next.js",
     Icon: FiCode,
   },
   {
     label: "Also working with",
-    value: "Tailwind CSS, REST APIs, JWT & Better Auth",
+    value: "Node.js, Express, MongoDB, REST APIs",
     Icon: FiLayers,
   },
 ];
@@ -61,29 +61,29 @@ export default function About() {
                 id="about-heading"
                 className="mt-5 font-display text-[clamp(2.2rem,4.5vw,3.5rem)] leading-[1.02] tracking-[-0.02em] text-ink"
               >
-                Building practical, user-focused web applications
+                Building full-stack applications, end to end
               </h1>
 
               <div className="mt-6">
                 <p className="text-pretty text-lg leading-9 text-ink-soft sm:text-xl">
-                  I&apos;m Asif Ali, a dedicated Full-Stack Web Developer
-                  passionate about building modern, responsive, and
-                  user-focused web applications.
+                  I&apos;m Asif Ali, a full-stack software engineer based in
+                  Dhaka. I build web applications end to end — the interface,
+                  the API, the data model, and the deployment.
                 </p>
 
                 <div className="mt-5 space-y-5 text-base leading-8 text-muted sm:text-lg">
                   <p>
-                    I work with JavaScript, TypeScript, React.js, and Next.js,
-                    focusing on intuitive interfaces, clean and maintainable
-                    code, and seamless user experiences. I also work with
-                    Tailwind CSS, API integration, and authentication to develop
-                    practical web applications.
+                    Across eight deployed projects I have worked with TypeScript,
+                    React, and Next.js on the frontend and Node.js, Express, and
+                    MongoDB behind them. I care about type-safe code,
+                    server-side authorization, and interfaces that stay fast and
+                    usable on a phone.
                   </p>
                   <p>
-                    I believe in continuous learning, solving problems through
-                    code, and turning ideas into useful digital solutions. My
-                    goal is to strengthen my full-stack development skills and
-                    contribute to building reliable, scalable web applications.
+                    My recent work focuses on what makes an application
+                    production-ready: role-based access, Stripe subscriptions,
+                    JWT and session handling, and keeping the frontend and API
+                    independently deployable.
                   </p>
                 </div>
               </div>

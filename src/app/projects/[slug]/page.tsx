@@ -18,6 +18,7 @@ import {
 import ProjectCard from "@/app/components/ProjectCard";
 import Reveal from "@/app/components/Reveal";
 import { buttonArrow, projectGrid } from "@/app/lib/styles";
+import { pageMetadata } from "@/app/lib/metadata";
 import { ButtonLink } from "@/app/components/ui/Button";
 
 export function generateStaticParams() {
@@ -31,13 +32,14 @@ export async function generateMetadata(
   const project = getProject(slug);
 
   if (!project) {
-    return { title: "Project not found | Asif Ali" };
+    return { title: "Project not found" };
   }
 
-  return {
-    title: `${project.name} | Asif Ali`,
+  return pageMetadata({
+    title: project.name,
     description: project.summary,
-  };
+    path: `/projects/${slug}`,
+  });
 }
 
 export default async function ProjectDetailsPage(
@@ -83,6 +85,35 @@ export default async function ProjectDetailsPage(
           <p className="mt-5 max-w-2xl text-base leading-8 text-muted sm:text-lg">
             {project.tagline}
           </p>
+
+          <dl className="mt-7 grid gap-x-10 gap-y-4 border-y border-line py-5 sm:grid-cols-3">
+            <div>
+              <dt className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-muted">
+                Year
+              </dt>
+              <dd className="mt-1 text-sm font-semibold text-ink">
+                {project.year}
+              </dd>
+            </div>
+
+            <div>
+              <dt className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-muted">
+                My role
+              </dt>
+              <dd className="mt-1 text-sm font-semibold text-ink">
+                {project.role}
+              </dd>
+            </div>
+
+            <div>
+              <dt className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-muted">
+                Status
+              </dt>
+              <dd className="mt-1 text-sm font-semibold text-accent">
+                Live · source available
+              </dd>
+            </div>
+          </dl>
 
           <ul className="mt-6 flex flex-wrap gap-2">
             {project.tech.map((tech) => (
@@ -206,6 +237,61 @@ export default async function ProjectDetailsPage(
             {project.implementation}
           </p>
         </section>
+
+        {project.metrics && project.metrics.length > 0 ? (
+          <section>
+            <h2 className="font-display text-2xl leading-tight tracking-[-0.01em] text-ink sm:text-3xl">
+              Impact at a glance
+            </h2>
+            <dl className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {project.metrics.map((metric) => (
+                <div
+                  key={metric.label}
+                  className="rounded-2xl border border-line bg-surface p-4"
+                >
+                  <dd className="font-display text-3xl leading-none text-accent">
+                    {metric.value}
+                  </dd>
+                  <dt className="mt-2 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-muted">
+                    {metric.label}
+                  </dt>
+                </div>
+              ))}
+            </dl>
+          </section>
+        ) : null}
+
+        {project.challenges && project.challenges.length > 0 ? (
+          <section>
+            <h2 className="font-display text-2xl leading-tight tracking-[-0.01em] text-ink sm:text-3xl">
+              What was hard
+            </h2>
+            <ul className="mt-6 space-y-4">
+              {project.challenges.map((challenge) => (
+                <li key={challenge} className="flex items-start gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="mt-2 h-2 w-2 shrink-0 rounded-full bg-accent"
+                  />
+                  <span className="text-base leading-8 text-muted">
+                    {challenge}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+
+        {project.whatIdChange ? (
+          <section className="rounded-2xl border border-line border-l-2 border-l-accent bg-surface p-5 sm:p-6">
+            <h2 className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-accent">
+              What I&apos;d improve next
+            </h2>
+            <p className="mt-3 text-base leading-8 text-ink-soft">
+              {project.whatIdChange}
+            </p>
+          </section>
+        ) : null}
 
         <section>
           <h2 className="font-display text-2xl leading-tight tracking-[-0.01em] text-ink sm:text-3xl">

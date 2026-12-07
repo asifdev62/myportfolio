@@ -14,9 +14,13 @@ export default function LatestProjects() {
     >
       <div className="mx-auto max-w-7xl">
         <SectionHeading
-          eyebrow="Recent work"
-          title="Latest projects"
-          description="A closer look at what I have been building most recently — three full-stack applications with live demos and source code."
+          eyebrow="Selected work"
+          title={
+            <>
+              Flagship <span className="italic text-accent">projects</span>
+            </>
+          }
+          description="Three full-stack applications I built end to end — each with a live demo, source code, and a case study covering the decisions behind it."
           id="latest-projects-heading"
           className="mb-12"
         />

@@ -1,26 +1,27 @@
 import ProfilePortrait from "./ProfilePortrait";
 import Typewriter from "./Typewriter";
 import { ButtonLink } from "./ui/Button";
-import { buttonArrow } from "@/app/lib/styles";
+import { buttonArrow, buttonStyles } from "@/app/lib/styles";
 import { revealDelay } from "@/app/lib/motion";
+import { site } from "@/app/data/site";
 import { FaGithub, FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
-import { FiArrowUpRight } from "react-icons/fi";
+import { FiArrowUpRight, FiDownload } from "react-icons/fi";
 import TechMarquee from "./TechMarquee";
 
 const socials = [
   {
     label: "GitHub profile",
-    href: "https://github.com/asifdev62",
+    href: site.socials.github,
     Icon: FaGithub,
   },
   {
     label: "LinkedIn profile",
-    href: "https://www.linkedin.com/in/asifali62",
+    href: site.socials.linkedin,
     Icon: FaLinkedinIn,
   },
   {
     label: "Chat with me on WhatsApp",
-    href: "https://wa.me/8801823059188",
+    href: site.socials.whatsapp,
     Icon: FaWhatsapp,
   },
 ];
@@ -42,7 +43,7 @@ const Banner = () => {
               aria-hidden="true"
               className="h-2 w-2 rounded-full bg-accent"
             />
-            Available for opportunities
+            {site.availability}
           </div>
 
           <p
@@ -65,7 +66,7 @@ const Banner = () => {
 
           <p className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
             <Typewriter
-              text="Full-Stack Web Developer"
+              text="Full-Stack Software Engineer"
               delay={780}
               speed={30}
               underline
@@ -88,9 +89,9 @@ const Banner = () => {
             className="animate-fade-up mt-6 max-w-xl text-base leading-8 text-muted sm:text-lg"
             style={revealDelay(900)}
           >
-            I build modern, responsive web applications with clean code and
-            thoughtful design — turning ideas into meaningful digital
-            experiences.
+            I build full-stack web applications end to end — the interface, the
+            API, the data model, and the deployment — with TypeScript, React,
+            and Next.js.
           </p>
 
           <div
@@ -106,18 +107,18 @@ const Banner = () => {
               />
             </ButtonLink>
 
-            <ButtonLink href="/contact" variant="secondary" size="lg">
-              Let&apos;s connect
-              <FiArrowUpRight
-                aria-hidden="true"
-                className={buttonArrow}
-                size={20}
-              />
-            </ButtonLink>
+            <a
+              href={site.resumePath}
+              download={site.resumeFileName}
+              className={buttonStyles({ variant: "secondary", size: "lg" })}
+            >
+              <FiDownload aria-hidden="true" size={18} />
+              Download resume
+            </a>
           </div>
 
           <div
-            className="animate-fade-up mt-9 flex items-center gap-3"
+            className="animate-fade-up mt-9 flex flex-wrap items-center gap-3"
             style={revealDelay(1300)}
           >
             <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
@@ -138,6 +139,20 @@ const Banner = () => {
                 <Icon aria-hidden="true" size={18} />
               </a>
             ))}
+
+            <ButtonLink
+              href="/contact"
+              variant="ghost"
+              size="sm"
+              className="ml-1"
+            >
+              Get in touch
+              <FiArrowUpRight
+                aria-hidden="true"
+                className={buttonArrow}
+                size={14}
+              />
+            </ButtonLink>
           </div>
         </div>
 

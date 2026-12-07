@@ -8,6 +8,7 @@ import type { IconType } from 'react-icons';
 import { FaGithub, FaWhatsapp } from 'react-icons/fa';
 import { GrLinkedinOption } from 'react-icons/gr';
 import { HiMenuAlt3, HiX } from 'react-icons/hi';
+import { site } from '@/app/data/site';
 
 const links = [
     { label: 'Home', href: '/' },
@@ -27,13 +28,13 @@ interface SocialLink {
 }
 
 const socials: SocialLink[] = [
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/asifali62', Icon: GrLinkedinOption },
-    { label: 'GitHub', href: 'https://github.com/asifdev62', Icon: FaGithub },
+    { label: 'LinkedIn', href: site.socials.linkedin, Icon: GrLinkedinOption },
+    { label: 'GitHub', href: site.socials.github, Icon: FaGithub },
     {
         label: 'WhatsApp',
         ariaLabel: 'Chat with me on WhatsApp',
         title: 'Chat with me on WhatsApp',
-        href: 'https://wa.me/8801823059188',
+        href: site.socials.whatsapp,
         Icon: FaWhatsapp,
     },
 ];
