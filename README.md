@@ -88,8 +88,9 @@ Content lives in data files:
   `fullStackProjectSlugs` / `latestProjectSlugs` for grouping.
 - **Screenshots:** place a real screenshot in `public/` and set `image`,
   `imageWidth`, and `imageHeight` on the project.
-- **Résumé PDF:** edit `scripts/generate-resume.mjs` and run `npm run resume`.
-  It expects `public/my.png` and writes `public/resume.pdf`.
+- **Résumé PDF:** edit `src/app/data/resume.ts` and the matching content in
+  `scripts/generate-resume.mjs`, then run `npm run resume`. It writes
+  `public/resume.pdf`.
 
 ## Deployment
 

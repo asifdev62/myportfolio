@@ -23,7 +23,7 @@ export const site = {
   phoneDisplay: "01823059188",
   location: "Mirpur, Dhaka, Bangladesh",
   availability: "Open to junior full-stack roles",
-  resumePath: "/resume.pdf?v=4",
+  resumePath: "/resume.pdf?v=5",
   resumeFileName: "Asif-Ali-Resume.pdf",
   socials: {
     github: "https://github.com/asifdev62",

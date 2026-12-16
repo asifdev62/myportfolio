@@ -603,6 +603,13 @@
 /* Print: drop the site chrome so the résumé prints as a clean document */
 /* ------------------------------------------------------------------ */
 
+/* The résumé sheet gets its own named page so only it prints edge-to-edge
+   on A4; other pages keep the browser's default print margins. */
+@page resume {
+  size: A4;
+  margin: 0;
+}
+
 @media print {
   header,
   footer,
@@ -615,6 +622,23 @@
 
   body {
     background: #ffffff !important;
+  }
+
+  .resume-sheet {
+    page: resume;
+    width: 210mm !important;
+    max-width: none !important;
+    height: 297mm !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    padding: 12mm 19mm 14mm !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+    break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
   /* Off-screen sections never intersect, so force every reveal visible when

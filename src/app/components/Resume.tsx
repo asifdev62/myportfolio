@@ -1,186 +1,53 @@
 import Image from "next/image";
-import type { ReactNode } from "react";
-import {
-  FiArrowUpRight,
-  FiDownload,
-  FiEye,
-  FiGithub,
-  FiMail,
-  FiMapPin,
-  FiPhone,
-  FiServer,
-} from "react-icons/fi";
-import type { IconType } from "react-icons";
-import { FaGithub, FaWhatsapp } from "react-icons/fa";
-import { GrLinkedinOption } from "react-icons/gr";
+import { FiDownload, FiEye } from "react-icons/fi";
 import { latestProjects } from "@/app/data/projects";
+import { resume, resumeLinks } from "@/app/data/resume";
 import { site } from "@/app/data/site";
 import { ButtonLink } from "./ui/Button";
+import PrintResumeButton from "./PrintResumeButton";
 import { buttonStyles, sectionPadding } from "@/app/lib/styles";
 
-const CONTACT_EMAIL = site.email;
-const CONTACT_PHONE = site.phoneDisplay;
-
-const contactDetails = [
-  {
-    label: "Email",
-    value: CONTACT_EMAIL,
-    href: `mailto:${CONTACT_EMAIL}`,
-    Icon: FiMail,
-  },
-  {
-    label: "Phone",
-    value: CONTACT_PHONE,
-    href: `tel:${CONTACT_PHONE}`,
-    Icon: FiPhone,
-  },
-  {
-    label: "Location",
-    value: "Mirpur, Dhaka, Bangladesh",
-    href: null,
-    Icon: FiMapPin,
-  },
-];
-
-interface SocialLink {
-  label: string;
-  href: string;
-  Icon: IconType;
-  ariaLabel?: string;
-  title?: string;
-}
-
-const socials: SocialLink[] = [
-  {
-    label: "LinkedIn",
-    href: site.socials.linkedin,
-    Icon: GrLinkedinOption,
-  },
-  {
-    label: "GitHub",
-    href: site.socials.github,
-    Icon: FaGithub,
-  },
-  {
-    label: "WhatsApp",
-    ariaLabel: "Chat with me on WhatsApp",
-    title: "Chat with me on WhatsApp",
-    href: site.socials.whatsapp,
-    Icon: FaWhatsapp,
-  },
-];
-
-const skillGroups = [
-  {
-    title: "Frontend Development",
-    skills: [
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "TypeScript",
-      "React.js",
-      "Next.js",
-      "Tailwind CSS",
-    ],
-  },
-  {
-    title: "Backend Development",
-    skills: [
-      "Node.js",
-      "Express.js",
-      "MongoDB",
-      "REST API Integration",
-      "Authentication",
-      "Stripe",
-      "Zod",
-    ],
-  },
-  {
-    title: "Tools & Workflow",
-    skills: ["Git", "GitHub", "VS Code", "Vercel"],
-  },
-  {
-    title: "Other Skills",
-    skills: [
-      "Role-based Access Control",
-      "Responsive Web Design",
-      "API Integration",
-    ],
-  },
-];
-
-const strengths = [
-  "Full-stack development",
-  "REST API integration",
-  "Authentication",
-  "Responsive UI",
-];
-
-const education = {
-  degree: "Bachelor of Science in Computer Science and Engineering",
-  detail: "BSc in CSE · Asian University of Bangladesh · Ongoing",
-  description:
-    "Coursework in programming, data structures, algorithms, and databases — applied directly in the full-stack web applications featured on this site.",
-};
-
-const totalSkills = skillGroups.reduce(
-  (total, group) => total + group.skills.length,
-  0,
-);
-
-const cardClass =
-  "rounded-3xl border border-line bg-white p-6 shadow-[0_24px_60px_-40px_rgba(20,22,16,0.35)] sm:p-9 lg:p-11 print:rounded-none print:border-0 print:p-0 print:shadow-none";
-
-const chipClass =
-  "rounded-md border border-line/70 bg-surface px-2 py-1 text-[11px] font-medium text-ink-soft";
+const phoneDisplay = site.phone.replace(/^(\+880)(\d{4})(\d{4})$/, "$1 $2-$3");
 
 const statClass =
-  "rounded-full border border-line bg-surface px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-muted";
+  "rounded-full border border-line bg-surface px-2.5 py-0.5 font-mono text-[9.5px] font-medium uppercase tracking-[0.12em] text-muted";
 
-function ResumeSection({
-  index,
-  title,
-  children,
-}: {
-  index: string;
-  title: string;
-  children: ReactNode;
-}) {
-  return (
-    <section className="border-b border-line py-8 last:border-0 last:pb-0">
-      <div className="flex items-center gap-3">
-        <span className="font-mono text-[10px] font-semibold tracking-[0.18em] text-accent/50">
-          {index}
-        </span>
-        <h2 className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-accent">
-          {title}
-        </h2>
-        <span aria-hidden="true" className="h-px flex-1 bg-line" />
-      </div>
+const sectionClass =
+  "border-b-[0.6pt] border-line pb-[3.2mm] last:border-b-0 last:pb-0";
 
-      <div className="mt-5">{children}</div>
-    </section>
-  );
-}
+const sectionTitleClass =
+  "mt-[4.4mm] mb-[2.4mm] text-[9.4pt] leading-[1.1] font-extrabold uppercase tracking-[0.08em] text-ink";
+
+const bulletClass =
+  "relative pl-[4.2mm] before:absolute before:left-[0.6mm] before:top-[1.45mm] before:h-[1.5mm] before:w-[1.5mm] before:rounded-full before:bg-ink-soft";
+
+const metaSepClass = "px-[1mm] text-muted/50";
+
+const totalSkills = resume.skills.length;
 
 export default function Resume() {
   return (
     <section
       id="resume"
       aria-labelledby="resume-heading"
-      className={`scroll-mt-24 bg-surface print:bg-white print:py-0 ${sectionPadding}`}
+      className={`scroll-mt-24 bg-surface print:bg-white print:px-0 print:py-0 ${sectionPadding}`}
     >
-      <div className="mx-auto max-w-4xl space-y-8 print:max-w-none print:space-y-6">
+      <div className="mx-auto max-w-4xl space-y-8 print:max-w-none print:space-y-0">
         {/* Hero: portrait + intro + resume actions. Hidden in print so the
             printed page starts directly with the resume document. */}
-        <div className={`${cardClass} print:hidden`}>
-          <div className="grid items-center gap-8 sm:grid-cols-[auto_1fr] lg:gap-12">
+        <div className="relative mx-auto max-w-[210mm] overflow-hidden rounded-3xl border border-line bg-white p-5 shadow-[0_20px_50px_-38px_rgba(20,22,16,0.4)] sm:p-6 print:hidden">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-20 -right-12 h-44 w-44 rounded-full bg-accent-soft opacity-70 blur-3xl"
+          />
+
+          <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-6">
             <div className="relative mx-auto shrink-0">
               <span
                 aria-hidden="true"
-                className="absolute inset-0 -z-10 scale-110 rounded-full bg-accent-soft blur-xl"
+                className="absolute inset-0 -z-10 scale-105 rounded-full bg-accent-soft blur-md"
               />
-              <div className="h-32 w-32 overflow-hidden rounded-full ring-4 ring-accent-soft sm:h-36 sm:w-36 lg:h-40 lg:w-40">
+              <div className="h-24 w-24 overflow-hidden rounded-full ring-2 ring-accent-soft ring-offset-2 ring-offset-white sm:h-28 sm:w-28">
                 <Image
                   src="/my.png"
                   alt="Portrait of Asif Ali"
@@ -192,40 +59,39 @@ export default function Resume() {
               </div>
             </div>
 
-            <div>
+            <div className="min-w-0 text-center sm:text-left">
               <p className="eyebrow">Resume</p>
 
               <h1
                 id="resume-heading"
-                className="mt-4 font-display text-[clamp(2.2rem,4.5vw,3.5rem)] leading-[1.02] tracking-[-0.02em] text-ink"
+                className="mt-2 font-display text-[clamp(1.9rem,3.8vw,2.6rem)] leading-[1.02] tracking-[-0.02em] text-ink"
               >
                 My resume
               </h1>
 
-              <p className="mt-4 text-base leading-8 text-muted sm:text-lg">
-                A concise, one-page summary of my background, education,
-                technical skills, and selected projects. View it in the browser
-                or download a copy to keep.
+              <p className="mx-auto mt-2.5 max-w-xl text-sm leading-6 text-muted sm:mx-0">
+                A concise, one-page summary of my background, education, skills,
+                and selected projects. View online or download a PDF.
               </p>
 
-              <ul className="mt-5 flex flex-wrap gap-2">
+              <ul className="mt-3.5 flex flex-wrap justify-center gap-1.5 sm:justify-start">
                 <li className={statClass}>{latestProjects.length} projects</li>
                 <li className={statClass}>{totalSkills} skills</li>
                 <li className={statClass}>BSc in CSE</li>
               </ul>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row print:hidden">
-                <ButtonLink href={site.resumePath} external>
-                  <FiEye aria-hidden="true" size={18} />
+              <div className="mt-4 flex flex-col items-center gap-2 sm:flex-row print:hidden">
+                <ButtonLink href={site.resumePath} external size="sm">
+                  <FiEye aria-hidden="true" size={16} />
                   View resume
                 </ButtonLink>
 
                 <a
                   href={site.resumePath}
                   download={site.resumeFileName}
-                  className={buttonStyles({ variant: "secondary" })}
+                  className={buttonStyles({ variant: "secondary", size: "sm" })}
                 >
-                  <FiDownload aria-hidden="true" size={18} />
+                  <FiDownload aria-hidden="true" size={16} />
                   Download resume
                 </a>
               </div>
@@ -233,205 +99,187 @@ export default function Resume() {
           </div>
         </div>
 
-        {/* Resume document. Kept as plain divs: the global print stylesheet
-            hides real <header>/<footer> elements. */}
-        <div className={cardClass}>
-          {/* Identity + contact details */}
-          <div className="flex flex-col gap-6 border-b border-line pb-8 sm:flex-row sm:items-start sm:justify-between print:break-inside-avoid">
-            <div>
-              <span aria-hidden="true" className="block h-1 w-10 rounded-full bg-accent" />
-              <h2 className="mt-4 font-display text-[clamp(2rem,4vw,2.75rem)] leading-none tracking-[-0.01em] text-ink">
-                Asif Ali
-              </h2>
-              <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-accent-soft px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">
-                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
-                {site.role}
-              </p>
+        {/* Resume document. Plain divs only: the global print stylesheet hides
+            real <header>/<footer> elements. */}
+        <div className="resume-sheet relative mx-auto min-h-[297mm] w-full max-w-[210mm] overflow-hidden rounded-3xl border border-line bg-white px-5 pt-8 pb-12 text-ink-soft shadow-[0_24px_60px_-40px_rgba(20,22,16,0.35)] sm:px-[19mm] sm:pt-[12mm] sm:pb-[14mm] print:max-w-none print:rounded-none print:border-0 print:px-[19mm] print:pt-[12mm] print:pb-[14mm] print:shadow-none">
+          <div>
+            <h2 className="text-center text-[32pt] leading-[1.05] font-extrabold tracking-[0.01em] text-ink uppercase">
+              {resume.name}
+            </h2>
+            <p className="mt-[1.5mm] text-center text-[13.5pt] leading-[1.2] tracking-[0.01em] text-ink-soft">
+              {resume.role}
+            </p>
+
+            <div className="mt-[4.2mm] flex flex-wrap items-center justify-center gap-x-[7mm] gap-y-[1.6mm] text-[9.2pt] leading-[1.2] text-ink-soft">
+              <a
+                href={`tel:${site.phone}`}
+                className="whitespace-nowrap text-inherit no-underline hover:text-ink"
+              >
+                {phoneDisplay}
+              </a>
+              <a
+                href={`mailto:${site.email}`}
+                className="whitespace-nowrap text-inherit no-underline hover:text-ink"
+              >
+                {site.email}
+              </a>
+              <span className="whitespace-nowrap">{site.location}</span>
             </div>
 
-            <div className="sm:text-right">
-              <ul className="space-y-2 text-sm">
-                {contactDetails.map(({ label, value, href, Icon }) => (
-                  <li
-                    key={label}
-                    className="flex items-center gap-2 text-muted sm:justify-end"
-                  >
-                    <Icon
-                      aria-hidden="true"
-                      size={15}
-                      className="shrink-0 text-accent"
-                    />
-                    {href ? (
-                      <a
-                        href={href}
-                        className="font-medium text-ink-soft transition hover:text-accent"
-                      >
-                        {value}
-                      </a>
-                    ) : (
-                      <span className="font-medium text-ink-soft">{value}</span>
-                    )}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-4 flex items-center gap-2 sm:justify-end">
-                {socials.map(({ label, href, Icon, ariaLabel, title }) => (
-                  <a
-                    key={label}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={ariaLabel ?? label}
-                    title={title}
-                    className="flex h-9 w-9 items-center justify-center rounded-xl border border-line bg-white text-base text-ink-soft transition duration-200 ease-out-quint hover:-translate-y-0.5 hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                  >
-                    <Icon aria-hidden="true" />
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Professional summary */}
-          <ResumeSection index="01" title="Professional Summary">
-            <div className="rounded-2xl border border-line border-l-2 border-l-accent bg-surface p-5 sm:p-6">
-              <p className="text-sm leading-7 text-ink-soft sm:text-[15px] sm:leading-8">
-                Full-stack software engineer who ships complete products:
-                responsive interfaces, REST APIs, authentication, and
-                deployment. Experienced with TypeScript, React, Next.js,
-                Node.js, Express, and MongoDB across eight deployed projects,
-                including role-based dashboards and Stripe subscriptions.
-              </p>
-
-              <ul className="mt-4 flex flex-wrap gap-1.5">
-                {strengths.map((strength) => (
-                  <li
-                    key={strength}
-                    className="rounded-md bg-white px-2 py-1 text-[11px] font-medium text-accent ring-1 ring-inset ring-accent/15"
-                  >
-                    {strength}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </ResumeSection>
-
-          {/* Technical skills */}
-          <ResumeSection index="02" title="Technical Skills">
-            <div className="grid gap-6 sm:grid-cols-2">
-              {skillGroups.map((group) => (
-                <div key={group.title}>
-                  <div className="flex items-center gap-2">
+            <div className="mt-[2.8mm] text-center text-[8.2pt] font-semibold tracking-[0.08em] text-muted uppercase">
+              {resumeLinks.map((link, index) => (
+                <span key={link.label}>
+                  {index > 0 ? (
                     <span
                       aria-hidden="true"
-                      className="h-1.5 w-1.5 rounded-full bg-accent"
-                    />
-                    <h3 className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-soft">
-                      {group.title}
-                    </h3>
-                  </div>
-                  <ul className="mt-3 flex flex-wrap gap-1.5">
-                    {group.skills.map((skill) => (
-                      <li key={skill} className={chipClass}>
-                        {skill}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                      className="mx-[3mm] inline-block font-normal text-muted/40"
+                    >
+                      |
+                    </span>
+                  ) : null}
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-ink-soft no-underline hover:text-ink hover:underline hover:underline-offset-[0.8mm]"
+                  >
+                    {link.label}
+                  </a>
+                </span>
               ))}
             </div>
-          </ResumeSection>
 
-          {/* Education */}
-          <ResumeSection index="03" title="Education">
-            <div className="rounded-2xl border border-line border-l-2 border-l-accent bg-surface p-5 sm:p-6">
-              <h3 className="font-display text-2xl leading-tight tracking-[-0.01em] text-ink">
-                {education.degree}
-              </h3>
-              <p className="mt-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-accent">
-                {education.detail}
-              </p>
-              <p className="mt-3 text-sm leading-7 text-muted">
-                {education.description}
-              </p>
-            </div>
-          </ResumeSection>
+            <hr className="mt-[4.2mm] border-0 border-t-[0.9pt] border-ink" />
+          </div>
 
-          {/* Selected projects */}
-          <ResumeSection index="04" title="Selected Projects">
-            <ul className="divide-y divide-line">
-              {latestProjects.map((project) => (
+          <section className={sectionClass}>
+            <h2 className={sectionTitleClass}>Career Objective</h2>
+            <p className="text-justify text-[9.4pt] leading-[1.5] text-ink-soft">
+              {resume.objective}
+            </p>
+          </section>
+
+          <section className={sectionClass}>
+            <h2 className={sectionTitleClass}>Technical Skills</h2>
+            <ul className="grid list-none grid-cols-1 gap-x-[7mm] gap-y-[1.25mm] p-0 sm:grid-flow-col sm:grid-cols-3 sm:grid-rows-[repeat(4,auto)]">
+              {resume.skills.map((skill) => (
                 <li
-                  key={project.slug}
-                  className="py-5 first:pt-0 last:pb-0 print:break-inside-avoid"
+                  key={skill}
+                  className={`${bulletClass} text-[9.4pt] leading-[1.35] text-ink-soft`}
                 >
-                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                    <h3 className="text-base font-bold tracking-tight text-ink">
-                      {project.name}
-                    </h3>
-
-                    <span className="font-mono text-[10px] font-medium uppercase tracking-[0.13em] text-muted">
-                      {project.year}
-                    </span>
-
-                    {project.alternateName ? (
-                      <span className="text-xs font-medium text-accent">
-                        {project.alternateName}
-                      </span>
-                    ) : null}
-                  </div>
-
-                  <p className="mt-1.5 text-sm leading-7 text-muted">
-                    {project.tagline}
-                  </p>
-
-                  <ul className="mt-3 flex flex-wrap gap-1.5">
-                    {project.tech.map((tech) => (
-                      <li key={tech} className={chipClass}>
-                        {tech}
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="mt-3.5 flex flex-wrap items-center gap-2">
-                    <ButtonLink
-                      href={project.liveUrl}
-                      external
-                      size="xs"
-                    >
-                      Live demo
-                      <FiArrowUpRight aria-hidden="true" size={13} />
-                    </ButtonLink>
-
-                    <ButtonLink
-                      href={project.repoUrl}
-                      external
-                      variant="secondary"
-                      size="xs"
-                    >
-                      <FiGithub aria-hidden="true" size={13} />
-                      Code
-                    </ButtonLink>
-
-                    {project.backendRepoUrl ? (
-                      <ButtonLink
-                        href={project.backendRepoUrl}
-                        external
-                        variant="secondary"
-                        size="xs"
-                      >
-                        <FiServer aria-hidden="true" size={13} />
-                        Backend
-                      </ButtonLink>
-                    ) : null}
-                  </div>
+                  {skill}
                 </li>
               ))}
             </ul>
-          </ResumeSection>
+            <p className="mt-[2.4mm] text-[9.4pt] text-muted">
+              <b className="font-semibold text-ink-soft">
+                Additional strengths:
+              </b>{" "}
+              {resume.strengths.join(" · ")}
+            </p>
+          </section>
+
+          <section className={sectionClass}>
+            <h2 className={sectionTitleClass}>Projects</h2>
+
+            {resume.projects.map((project) => (
+              <article key={project.name} className="mb-[2.9mm] last:mb-0">
+                <p className="text-[8.5pt] leading-[1.4] text-muted">
+                  {project.meta.map((item, index) => (
+                    <span key={item}>
+                      {index > 0 ? (
+                        <span aria-hidden="true" className={metaSepClass}>
+                          ·
+                        </span>
+                      ) : null}
+                      {item}
+                    </span>
+                  ))}
+                </p>
+
+                <div className="mt-[0.3mm] flex flex-wrap items-baseline justify-between gap-x-[5mm] gap-y-[0.5mm]">
+                  <h3 className="text-[10.1pt] leading-[1.3] font-bold text-ink">
+                    {project.name}{" "}
+                    <span className="font-semibold text-ink-soft">
+                      — {project.subtitle}
+                    </span>
+                  </h3>
+
+                  <div className="flex-none text-[8.2pt] leading-[1.4] tracking-[0.01em] whitespace-nowrap text-muted">
+                    {project.links.map((link, index) => (
+                      <span key={link.label}>
+                        {index > 0 ? (
+                          <span
+                            aria-hidden="true"
+                            className="px-[1.2mm] text-muted/40"
+                          >
+                            |
+                          </span>
+                        ) : null}
+                        <a
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="border-b-[0.4pt] border-muted/50 text-muted no-underline hover:border-ink hover:text-ink"
+                        >
+                          {link.label}
+                        </a>
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <p className="mt-[1mm] text-[9.4pt] leading-[1.42] text-ink-soft">
+                  {project.description}
+                </p>
+
+                <ul className="mt-[1.1mm] list-none p-0">
+                  {project.bullets.map((bullet) => (
+                    <li
+                      key={bullet}
+                      className={`${bulletClass} mb-[0.35mm] text-[9.4pt] leading-[1.4] text-ink-soft last:mb-0`}
+                    >
+                      {bullet}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </section>
+
+          <section className={sectionClass}>
+            <h2 className={sectionTitleClass}>Education</h2>
+
+            <article>
+              <p className="text-[8.5pt] leading-[1.4] text-muted">
+                {resume.education.institution}
+                <span aria-hidden="true" className={metaSepClass}>
+                  |
+                </span>
+                {resume.education.period}
+              </p>
+              <h3 className="mt-[0.3mm] text-[10.1pt] leading-[1.3] font-bold text-ink">
+                {resume.education.degree}
+              </h3>
+              <p className="mt-[1mm] text-[9.4pt] leading-[1.42] text-ink-soft">
+                <b className="font-bold">CGPA:</b> {resume.education.cgpa}
+                <span aria-hidden="true" className="px-[1.4mm] text-muted/50">
+                  ·
+                </span>
+                <b className="font-bold">Languages:</b>{" "}
+                {resume.education.languages}
+              </p>
+            </article>
+          </section>
+
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 bottom-0 h-[7mm] bg-ink-soft"
+          />
         </div>
       </div>
+
+      <PrintResumeButton />
     </section>
   );
 }
