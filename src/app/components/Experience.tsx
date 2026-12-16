@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, Check, FileText } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 import Reveal from "./Reveal";
+import TimelineCursor from "./TimelineCursor";
 import { ButtonLink } from "./ui/Button";
 import { getProject } from "@/app/data/projects";
 import { site } from "@/app/data/site";
@@ -133,7 +134,10 @@ export default function Experience() {
           </Reveal>
         </div>
 
-        <ol className="relative space-y-9 border-l border-line pl-6 sm:pl-8">
+        <ol
+          data-timeline
+          className="relative space-y-9 border-l border-line pl-6 sm:pl-8"
+        >
           {milestones.map((milestone, index) => (
             <li
               key={`${milestone.period}-${milestone.title}`}
@@ -141,11 +145,8 @@ export default function Experience() {
             >
               <span
                 aria-hidden="true"
-                className={`absolute -left-[1.6rem] top-1.5 h-2.5 w-2.5 -translate-x-1/2 rounded-full sm:-left-[2.1rem] ${
-                  milestone.current
-                    ? "bg-accent ring-4 ring-accent-soft"
-                    : "bg-line ring-4 ring-surface"
-                }`}
+                data-timeline-marker
+                className="absolute -left-[1.6rem] top-1.5 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-line ring-4 ring-surface sm:-left-[2.1rem]"
               />
 
               <Reveal delay={index * 90}>
@@ -219,6 +220,8 @@ export default function Experience() {
               </Reveal>
             </li>
           ))}
+
+          <TimelineCursor />
         </ol>
       </div>
     </section>

@@ -146,6 +146,16 @@
   }
 }
 
+@keyframes banner-orbit-spin {
+  from {
+    transform: translateY(-50%) rotate(0deg);
+  }
+  to {
+    transform: translateY(-50%) rotate(360deg);
+  }
+}
+
+
 /* ------------------------------------------------------------------ */
 /* Motion primitives                                                   */
 /* ------------------------------------------------------------------ */
@@ -303,6 +313,290 @@
   .marquee:focus-within .marquee-track {
     animation-play-state: paused;
   }
+
+  /* Hero background: editorial hairline grid, sparse accent registration
+     dots, soft spotlight and thin orbit rings behind the portrait. */
+  .banner-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-surface) 55%, #ffffff) 0%,
+      var(--color-surface) 58%,
+      color-mix(in srgb, var(--color-surface-alt) 55%, var(--color-surface))
+        100%
+    );
+  }
+
+  /* Very light paper grain so the flat surface feels tactile. */
+  .banner-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 160px 160px;
+    opacity: 0.045;
+    mix-blend-mode: multiply;
+  }
+
+  .banner-spotlight {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(
+        ellipse 52% 62% at 76% 38%,
+        color-mix(in srgb, #ffffff 85%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 60% 55% at 8% 0%,
+        color-mix(in srgb, var(--color-surface-alt) 85%, transparent),
+        transparent 72%
+      );
+  }
+
+  .banner-grid-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(
+        to right,
+        color-mix(in srgb, var(--color-line) 90%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--color-line) 90%, transparent) 1px,
+        transparent 1px
+      );
+    background-position: center;
+    background-size: 72px 72px;
+    -webkit-mask-image: radial-gradient(
+      ellipse 82% 78% at 56% 42%,
+      #000 0%,
+      transparent 78%
+    );
+    mask-image: radial-gradient(
+      ellipse 82% 78% at 56% 42%,
+      #000 0%,
+      transparent 78%
+    );
+    opacity: 0.75;
+  }
+
+  .banner-grid-dots {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--color-accent) 55%, transparent) 1.5px,
+      transparent 1.5px
+    );
+    background-position: 36px 36px;
+    background-size: 144px 144px;
+    -webkit-mask-image: radial-gradient(
+      ellipse 70% 65% at 56% 42%,
+      #000 0%,
+      transparent 75%
+    );
+    mask-image: radial-gradient(
+      ellipse 70% 65% at 56% 42%,
+      #000 0%,
+      transparent 75%
+    );
+    opacity: 0.7;
+  }
+
+  .banner-orbit {
+    position: absolute;
+    top: 46%;
+    border-radius: 9999px;
+    border: 1px solid color-mix(in srgb, var(--color-line) 85%, transparent);
+    transform: translateY(-50%);
+  }
+
+  .banner-orbit-a {
+    right: -9rem;
+    width: 44rem;
+    height: 44rem;
+    border-color: color-mix(
+      in srgb,
+      var(--color-accent) 14%,
+      var(--color-line)
+    );
+  }
+
+  .banner-orbit-b {
+    right: 3rem;
+    width: 28rem;
+    height: 28rem;
+    border-style: dashed;
+    border-color: color-mix(in srgb, var(--color-line) 90%, transparent);
+    animation: banner-orbit-spin 120s linear infinite;
+  }
+
+  /* Thin accent arc travelling around the outer orbit. */
+  .banner-orbit-arc {
+    right: -9rem;
+    width: 44rem;
+    height: 44rem;
+    border: 0;
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg 210deg,
+      color-mix(in srgb, var(--color-accent) 12%, transparent) 255deg,
+      color-mix(in srgb, var(--color-accent) 60%, transparent) 336deg,
+      transparent 360deg
+    );
+    -webkit-mask-image: radial-gradient(
+      farthest-side,
+      transparent calc(100% - 1.5px),
+      #000 calc(100% - 1.5px)
+    );
+    mask-image: radial-gradient(
+      farthest-side,
+      transparent calc(100% - 1.5px),
+      #000 calc(100% - 1.5px)
+    );
+    animation: banner-orbit-spin 34s linear infinite;
+  }
+
+  /* Small crosshair registration marks in opposite corners. */
+  .banner-mark {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    opacity: 0.5;
+  }
+
+  .banner-mark::before,
+  .banner-mark::after {
+    content: "";
+    position: absolute;
+    background-color: color-mix(
+      in srgb,
+      var(--color-accent) 55%,
+      var(--color-line)
+    );
+  }
+
+  .banner-mark::before {
+    top: 0;
+    left: 50%;
+    width: 1px;
+    height: 100%;
+    transform: translateX(-50%);
+  }
+
+  .banner-mark::after {
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    transform: translateY(-50%);
+  }
+
+  .banner-mark-a {
+    top: 1.5rem;
+    left: 1.5rem;
+  }
+
+  .banner-mark-b {
+    right: 1.5rem;
+    bottom: 1.5rem;
+  }
+
+  /* Experience timeline marker that follows scroll (see TimelineCursor.tsx). */
+  .timeline-cursor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    display: block;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 9999px;
+    background-color: var(--color-accent);
+    box-shadow:
+      0 0 0 7px var(--color-accent-soft),
+      0 0 18px color-mix(in srgb, var(--color-accent) 35%, transparent);
+    pointer-events: none;
+    opacity: 0;
+    transition:
+      transform 500ms var(--ease-out-quint),
+      opacity 250ms ease;
+    will-change: transform;
+  }
+
+  .timeline-cursor:not([data-ready="true"]) {
+    transition: none;
+  }
+
+  .timeline-cursor[data-ready="true"] {
+    opacity: 1;
+  }
+
+  /* Custom pointer accent (see Cursor.tsx): the native cursor stays visible,
+     the dot sits on its tip and the ring trails behind. */
+  .cursor {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 250ms ease;
+  }
+
+  .cursor[data-visible="true"] {
+    opacity: 1;
+  }
+
+  .cursor-ring,
+  .cursor-dot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 9999px;
+    transform: translate(-50%, -50%);
+    will-change: translate, transform;
+  }
+
+  .cursor-ring {
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 2px solid var(--color-accent);
+    background-color: transparent;
+    box-shadow: 0 0 18px color-mix(in srgb, var(--color-accent) 25%, transparent);
+    transition:
+      width 250ms var(--ease-out-expo),
+      height 250ms var(--ease-out-expo),
+      background-color 250ms var(--ease-out-expo),
+      transform 250ms var(--ease-out-expo);
+  }
+
+  .cursor-dot {
+    width: 0.375rem;
+    height: 0.375rem;
+    background-color: var(--color-accent);
+    box-shadow: 0 0 10px color-mix(in srgb, var(--color-accent) 55%, transparent);
+    transition: transform 250ms var(--ease-out-expo);
+  }
+
+  .cursor[data-hover="true"] .cursor-ring {
+    width: 2.75rem;
+    height: 2.75rem;
+    background-color: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  }
+
+  .cursor[data-hover="true"] .cursor-dot {
+    transform: translate(-50%, -50%) scale(0.55);
+  }
+
+  .cursor[data-pressed="true"] .cursor-ring {
+    transform: translate(-50%, -50%) scale(0.85);
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -312,6 +606,9 @@
 @media print {
   header,
   footer,
+  .banner-bg,
+  .timeline-cursor,
+  .cursor,
   [data-skip-link] {
     display: none !important;
   }
@@ -372,6 +669,11 @@
   .typewriter-underline {
     animation: none !important;
     transform: scaleX(1) !important;
+  }
+
+  .banner-orbit-b,
+  .banner-orbit-arc {
+    animation: none !important;
   }
 
   /* Turn the marquee into a static, wrapped list instead of scrolling. */

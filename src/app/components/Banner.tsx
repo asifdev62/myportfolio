@@ -32,7 +32,20 @@ const socialClass =
 const Banner = () => {
   return (
     <section id="home" className="relative overflow-hidden bg-surface">
-      <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 pb-16 pt-14 sm:px-8 sm:pb-20 sm:pt-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20 lg:px-12 lg:pb-24 lg:pt-24">
+      {/* Decorative background: hairline grid, accent dots, orbit rings with a
+          rotating accent arc, corner crosshairs, spotlight and paper grain. */}
+      <div aria-hidden="true" className="banner-bg">
+        <div className="banner-spotlight" />
+        <div className="banner-grid-lines" />
+        <div className="banner-grid-dots" />
+        <div className="banner-orbit banner-orbit-a hidden lg:block" />
+        <div className="banner-orbit banner-orbit-b hidden lg:block" />
+        <div className="banner-orbit banner-orbit-arc hidden lg:block" />
+        <span className="banner-mark banner-mark-a hidden lg:block" />
+        <span className="banner-mark banner-mark-b hidden lg:block" />
+      </div>
+
+      <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-14 px-5 pb-16 pt-14 sm:px-8 sm:pb-20 sm:pt-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20 lg:px-12 lg:pb-24 lg:pt-24">
         {/* Left Content */}
         <div>
           <div
@@ -162,7 +175,9 @@ const Banner = () => {
         </div>
       </div>
 
-      <TechMarquee />
+      <div className="relative z-10">
+        <TechMarquee />
+      </div>
     </section>
   );
 };
