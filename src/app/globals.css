@@ -236,6 +236,13 @@
     transform: scale(0.97);
   }
 
+  /* Cards slide in from their timeline rail with a soft scale. */
+  .reveal[data-variant="card"] {
+    transform: translate3d(22px, 8px, 0) scale(0.97);
+    transform-origin: left center;
+    will-change: opacity, transform;
+  }
+
   .reveal[data-visible="true"] {
     opacity: 1;
     transform: none;
@@ -539,7 +546,9 @@
   }
 
   /* Custom pointer accent (see Cursor.tsx): the native cursor stays visible,
-     the dot sits on its tip and the ring trails behind. */
+     the small dot sits exactly on the pointer position with no lag, and the
+     larger ring trails behind it. Only scale/size/color transition — never
+     translate. */
   .cursor {
     position: fixed;
     inset: 0;
@@ -560,7 +569,10 @@
     left: 0;
     border-radius: 9999px;
     transform: translate(-50%, -50%);
-    will-change: translate, transform;
+    will-change: translate, scale;
+    transition-property: width, height, background-color, scale;
+    transition-duration: 250ms;
+    transition-timing-function: var(--ease-out-expo);
   }
 
   .cursor-ring {
@@ -569,11 +581,6 @@
     border: 2px solid var(--color-accent);
     background-color: transparent;
     box-shadow: 0 0 18px color-mix(in srgb, var(--color-accent) 25%, transparent);
-    transition:
-      width 250ms var(--ease-out-expo),
-      height 250ms var(--ease-out-expo),
-      background-color 250ms var(--ease-out-expo),
-      transform 250ms var(--ease-out-expo);
   }
 
   .cursor-dot {
@@ -581,7 +588,6 @@
     height: 0.375rem;
     background-color: var(--color-accent);
     box-shadow: 0 0 10px color-mix(in srgb, var(--color-accent) 55%, transparent);
-    transition: transform 250ms var(--ease-out-expo);
   }
 
   .cursor[data-hover="true"] .cursor-ring {
@@ -591,11 +597,11 @@
   }
 
   .cursor[data-hover="true"] .cursor-dot {
-    transform: translate(-50%, -50%) scale(0.55);
+    scale: 0.55;
   }
 
   .cursor[data-pressed="true"] .cursor-ring {
-    transform: translate(-50%, -50%) scale(0.85);
+    scale: 0.85;
   }
 }
 

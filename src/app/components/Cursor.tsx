@@ -5,18 +5,17 @@ import { useEffect, useRef } from "react";
 const INTERACTIVE_SELECTOR =
   "a, button, [role='button'], input, textarea, select, summary, label, [data-cursor-hover]";
 
-/** How quickly the ring catches up to the pointer each frame (0–1). */
-const RING_EASE = 0.16;
+/** Time constant (ms) for how quickly the ring catches up to the pointer. */
+const RING_FOLLOW_MS = 90;
 
 /**
- * Custom pointer accent: the native cursor stays visible, a small green dot
- * sits glued to the cursor tip, and a larger ring trails behind it with a
- * smooth delay. Coloured with the accent token (#1d5c3f).
+ * Custom pointer accent: the native cursor stays visible, a small accent dot
+ * sits exactly on the pointer position with zero lag, and a larger ring
+ * trails behind it with smooth easing.
  *
  * Only activates on fine-pointer devices without reduced-motion preference;
- * touch and reduced-motion visitors keep just the native cursor. Position
- * updates are written straight to the DOM, so moving the mouse never
- * re-renders React.
+ * touch and reduced-motion visitors keep the native cursor. Position updates
+ * are written straight to the DOM, so moving the mouse never re-renders React.
  */
 export default function Cursor() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -39,12 +38,18 @@ export default function Cursor() {
     let targetY = -100;
     let ringX = targetX;
     let ringY = targetY;
+    let lastTime = performance.now();
     let hasPosition = false;
     let frame = 0;
 
-    const render = () => {
-      ringX += (targetX - ringX) * RING_EASE;
-      ringY += (targetY - ringY) * RING_EASE;
+    const render = (now: number) => {
+      // Time-based easing keeps the trail consistent across frame rates.
+      const dt = Math.min(now - lastTime, 64);
+      lastTime = now;
+      const ease = 1 - Math.exp(-dt / RING_FOLLOW_MS);
+
+      ringX += (targetX - ringX) * ease;
+      ringY += (targetY - ringY) * ease;
 
       ring.style.translate = `${ringX}px ${ringY}px`;
 
@@ -63,13 +68,14 @@ export default function Cursor() {
       targetX = event.clientX;
       targetY = event.clientY;
 
-      // Dot is locked to the real cursor tip with zero lag.
+      // Dot is locked to the real pointer position with zero lag.
       dot.style.translate = `${targetX}px ${targetY}px`;
 
       if (!hasPosition) {
         hasPosition = true;
         ringX = targetX;
         ringY = targetY;
+        ring.style.translate = `${ringX}px ${ringY}px`;
       }
 
       root.dataset.visible = "true";

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode, Ref } from "react";
 
-type RevealVariant = "up" | "fade" | "scale";
+type RevealVariant = "up" | "fade" | "scale" | "card";
 type RevealTag = "div" | "dl" | "ul";
 
 interface RevealProps {
