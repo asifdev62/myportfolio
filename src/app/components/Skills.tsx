@@ -1,4 +1,11 @@
-import { ArrowUpRight, Braces, Server, ShieldCheck, Wrench } from "lucide-react";
+import {
+  ArrowUpRight,
+  Braces,
+  Check,
+  Server,
+  ShieldCheck,
+  Wrench,
+} from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import PageHeader from "./PageHeader";
 import Reveal from "./Reveal";
@@ -109,77 +116,90 @@ export default function Skills() {
           ]}
         />
 
-        <Reveal delay={80} className="mb-6">
-          <div className="flex flex-col gap-3 rounded-2xl border border-accent/20 bg-linear-to-b from-accent-soft/80 to-white p-5 sm:flex-row sm:items-center sm:gap-5">
-            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-accent">
+        <Reveal delay={80}>
+          <div className="flex flex-col gap-5 border-y border-line py-7 lg:flex-row lg:items-center lg:gap-12">
+            <p className="flex shrink-0 items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-accent">
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 rounded-full bg-accent"
+              />
               Primary stack
             </p>
 
-            <ul className="flex flex-wrap gap-2">
-              {coreStack.map((skill) => (
-                <li
-                  key={skill}
-                  className="rounded-lg border border-accent/25 bg-white px-3 py-1.5 text-sm font-semibold text-accent"
-                >
-                  {skill}
+            <ul className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              {coreStack.map((skill, index) => (
+                <li key={skill} className="flex items-center gap-4">
+                  {index > 0 ? (
+                    <span
+                      aria-hidden="true"
+                      className="h-1 w-1 rotate-45 bg-accent/50"
+                    />
+                  ) : null}
+                  <span className="font-display text-[clamp(1.35rem,2.2vw,1.85rem)] leading-none tracking-tight text-ink">
+                    {skill}
+                  </span>
                 </li>
               ))}
             </ul>
           </div>
         </Reveal>
 
-        <Reveal group className="grid gap-4 md:grid-cols-2">
+        <div className="mt-4 border-b border-line">
           {categories.map(({ title, description, Icon, skills }, index) => (
-            <article
-              key={title}
-              className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-linear-to-b from-white to-surface/60 p-6 shadow-[0_2px_12px_-8px_rgba(20,22,16,0.3)] transition duration-300 ease-out-quint hover:-translate-y-1 hover:border-accent/40 hover:shadow-[0_24px_45px_-30px_rgba(20,22,16,0.45)]"
-            >
-              {/* Soft wash + accent rule that draws in on hover. */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -right-10 -top-12 h-28 w-28 rounded-full bg-accent-soft/70 blur-2xl transition-opacity duration-300"
-              />
-              <span
-                aria-hidden="true"
-                className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-accent transition-transform duration-300 ease-out-quint group-hover:scale-x-100"
-              />
+            <Reveal key={title} delay={index * 60}>
+              <article className="group grid gap-7 border-t border-line py-10 md:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] md:gap-12 lg:gap-16">
+                <div className="flex gap-5">
+                  <span
+                    aria-hidden="true"
+                    className="font-display text-2xl leading-none tracking-tight text-accent/35 transition-colors duration-300 group-hover:text-accent"
+                  >
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
 
-              <div className="flex items-start gap-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent ring-1 ring-inset ring-accent/10 transition duration-300 ease-out-quint group-hover:bg-accent group-hover:text-white group-hover:ring-accent">
-                  <Icon aria-hidden="true" size={20} strokeWidth={1.75} />
-                </span>
+                  <div>
+                    <div className="flex items-center gap-3">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent ring-1 ring-inset ring-accent/10 transition duration-300 ease-out-quint group-hover:bg-accent group-hover:text-white group-hover:ring-accent">
+                        <Icon
+                          aria-hidden="true"
+                          size={16}
+                          strokeWidth={1.75}
+                        />
+                      </span>
+                      <h2 className="font-display text-[1.7rem] leading-none tracking-tight text-ink sm:text-3xl">
+                        {title}
+                      </h2>
+                    </div>
 
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-baseline justify-between gap-3">
-                    <h2 className="text-lg font-semibold tracking-tight text-ink">
-                      {title}
-                    </h2>
-                    <span className="font-mono text-[10px] font-medium tracking-[0.2em] text-accent/40">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
+                    <p className="mt-3 max-w-md text-sm leading-7 text-muted">
+                      {description}
+                    </p>
+
+                    <p className="mt-4 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-muted/80">
+                      {String(skills.length).padStart(2, "0")} skills
+                    </p>
                   </div>
-
-                  <p className="mt-1.5 text-sm leading-6 text-muted">
-                    {description}
-                  </p>
                 </div>
-              </div>
 
-              <div className="mt-5">
-                <ul className="flex flex-wrap gap-2 border-t border-line/70 pt-5">
+                <ul className="grid content-start gap-x-8 gap-y-2.5 sm:grid-cols-2 md:pt-1.5">
                   {skills.map((skill) => (
                     <li
                       key={skill}
-                      className="rounded-md border border-line/70 bg-surface px-2.5 py-1 text-xs font-medium text-ink-soft transition duration-200 hover:border-accent/40 hover:bg-accent-soft hover:text-accent"
+                      className="flex items-start gap-2.5 text-sm leading-6 text-ink-soft transition-colors duration-200 hover:text-ink"
                     >
+                      <Check
+                        aria-hidden="true"
+                        size={14}
+                        strokeWidth={2}
+                        className="mt-1 shrink-0 text-accent"
+                      />
                       {skill}
                     </li>
                   ))}
                 </ul>
-              </div>
-            </article>
+              </article>
+            </Reveal>
           ))}
-        </Reveal>
+        </div>
 
         <div className="mt-12 flex justify-center">
           <ButtonLink href="/projects" variant="secondary">
