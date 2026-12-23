@@ -97,10 +97,10 @@ export default function WhatIDo() {
 
               <Reveal delay={index * 90}>
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-accent">
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">
                     {String(index + 1).padStart(2, "0")}
                   </p>
-                  <span className="rounded-full border border-accent/20 bg-accent-soft px-2 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-accent">
+                  <span className="rounded-full border border-accent/20 bg-accent-soft px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">
                     Service
                   </span>
                 </div>

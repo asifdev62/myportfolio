@@ -227,7 +227,7 @@ export default function Contact() {
                       <Icon aria-hidden="true" />
                     </span>
                     <span>
-                      <span className="block font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-muted">
+                      <span className="block font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-muted">
                         {label}
                       </span>
                       <span className="mt-1 block text-sm font-semibold text-ink">
@@ -249,7 +249,7 @@ export default function Contact() {
                       <Icon aria-hidden="true" />
                     </span>
                     <span>
-                      <span className="block font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-muted">
+                      <span className="block font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-muted">
                         {label}
                       </span>
                       <span className="mt-1 block text-sm font-semibold text-ink">
@@ -277,7 +277,7 @@ export default function Contact() {
           </div>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <span className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-muted">
+            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-muted">
               Find me on
             </span>
 
@@ -296,7 +296,7 @@ export default function Contact() {
             ))}
           </div>
 
-          <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent-soft px-3 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-accent">
+          <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent-soft px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-accent">
             <span
               aria-hidden="true"
               className="h-1.5 w-1.5 rounded-full bg-accent"

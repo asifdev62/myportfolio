@@ -16,6 +16,7 @@ import {
   projects,
 } from "@/app/data/projects";
 import ProjectCard from "@/app/components/ProjectCard";
+import ProjectArchitecture from "@/app/components/ProjectArchitecture";
 import Reveal from "@/app/components/Reveal";
 import { buttonArrow, projectGrid } from "@/app/lib/styles";
 import { pageMetadata } from "@/app/lib/metadata";
@@ -39,6 +40,14 @@ export async function generateMetadata(
     title: project.name,
     description: project.summary,
     path: `/projects/${slug}`,
+    image: project.image
+      ? {
+          url: project.image,
+          width: project.imageWidth,
+          height: project.imageHeight,
+          alt: `${project.name} project screenshot`,
+        }
+      : undefined,
   });
 }
 
@@ -157,6 +166,39 @@ export default async function ProjectDetailsPage(
             ) : null}
           </div>
 
+          {project.demoAccounts && project.demoAccounts.length > 0 ? (
+            <div className="mt-8 rounded-2xl border border-accent/25 bg-white p-5">
+              <p className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 rounded-full bg-accent"
+                />
+                Try the demo
+              </p>
+              <p className="mt-2 text-sm leading-6 text-muted">
+                Seeded accounts for exploring each role on the live deployment.
+              </p>
+              <ul className="mt-4 grid gap-2 sm:grid-cols-3">
+                {project.demoAccounts.map((account) => (
+                  <li
+                    key={`${account.role}-${account.email}`}
+                    className="rounded-xl border border-line bg-surface p-3"
+                  >
+                    <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-accent">
+                      {account.role}
+                    </p>
+                    <p className="mt-2 break-all font-mono text-[11px] leading-5 text-ink-soft">
+                      {account.email}
+                    </p>
+                    <p className="break-all font-mono text-[11px] leading-5 text-muted">
+                      {account.password}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+
           {project.image ? (
             <div className="mt-10 overflow-hidden rounded-2xl border border-line bg-white shadow-[0_30px_80px_-50px_rgba(20,22,16,0.5)]">
               <Image
@@ -181,6 +223,17 @@ export default async function ProjectDetailsPage(
           <p className="mt-4 text-base leading-8 text-muted sm:text-lg">
             {project.overview}
           </p>
+        </section>
+
+        <section>
+          <h2 className="font-display text-2xl leading-tight tracking-[-0.01em] text-ink sm:text-3xl">
+            Architecture at a glance
+          </h2>
+          <p className="mt-4 text-base leading-8 text-muted sm:text-lg">
+            How the frontend, API, and data layer fit together, and where
+            authentication and access control sit.
+          </p>
+          <ProjectArchitecture tech={project.tech} />
         </section>
 
         <section>

@@ -4,9 +4,26 @@ import { ButtonLink } from "./ui/Button";
 import { buttonArrow, buttonStyles } from "@/app/lib/styles";
 import { revealDelay } from "@/app/lib/motion";
 import { site } from "@/app/data/site";
+import { fullStackProjects, projects } from "@/app/data/projects";
 import { FaGithub, FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
 import { FiArrowUpRight, FiDownload } from "react-icons/fi";
 import TechMarquee from "./TechMarquee";
+
+/** Proof points computed from the project data so they never drift. */
+const proofStats = [
+  {
+    value: String(projects.length).padStart(2, "0"),
+    label: "Deployed apps",
+  },
+  {
+    value: String(fullStackProjects.length).padStart(2, "0"),
+    label: "Frontend + API pairs",
+  },
+  {
+    value: String(new Set(projects.flatMap((project) => project.tech)).size).padStart(2, "0"),
+    label: "Technologies used",
+  },
+];
 
 const socials = [
   {
@@ -49,7 +66,7 @@ const Banner = () => {
         {/* Left Content */}
         <div>
           <div
-            className="animate-fade-up mb-8 inline-flex items-center gap-2.5 rounded-full border border-accent/20 bg-accent-soft px-4 py-2 font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-accent"
+            className="animate-fade-up mb-8 inline-flex items-center gap-2.5 rounded-full border border-accent/20 bg-accent-soft px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-accent"
             style={revealDelay(0)}
           >
             <span
@@ -66,18 +83,18 @@ const Banner = () => {
             <Typewriter text="Hello, I'm Asif Ali" delay={120} speed={34} />
           </p>
 
-          <h1 className="text-[clamp(2.9rem,6.2vw,5.75rem)] leading-[0.95] tracking-[-0.03em] text-ink">
+          <h1 className="text-[clamp(2.9rem,6.2vw,5.5rem)] leading-[0.95] tracking-[-0.03em] text-ink">
             <span className="mask-line" style={revealDelay(120)}>
-              <span>Building digital</span>
+              <span>I build full-stack</span>
             </span>
             <span className="mask-line" style={revealDelay(200)}>
               <span className="font-display italic text-accent">
-                experiences.
+                web applications.
               </span>
             </span>
           </h1>
 
-          <p className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
+          <p className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs uppercase tracking-[0.18em] text-muted">
             <Typewriter
               text="Full-Stack Software Engineer"
               delay={780}
@@ -102,13 +119,32 @@ const Banner = () => {
             className="animate-fade-up mt-6 max-w-xl text-base leading-8 text-muted sm:text-lg"
             style={revealDelay(900)}
           >
-            I build full-stack web applications end to end — the interface, the
-            API, the data model, and the deployment — with TypeScript, React,
-            and Next.js.
+            I build web products end to end — the interface, the API, the data
+            model, and the deployment — with TypeScript, React, Next.js,
+            Express, and MongoDB.
           </p>
 
+          <dl
+            className="animate-fade-up mt-8 grid max-w-xl grid-cols-3 divide-x divide-line border-y border-line py-4"
+            style={revealDelay(1000)}
+          >
+            {proofStats.map((stat, index) => (
+              <div
+                key={stat.label}
+                className={index === 0 ? "pr-4" : "px-4"}
+              >
+                <dd className="font-display text-3xl leading-none tracking-tight text-accent sm:text-4xl">
+                  {stat.value}
+                </dd>
+                <dt className="mt-2 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-muted sm:text-[11px]">
+                  {stat.label}
+                </dt>
+              </div>
+            ))}
+          </dl>
+
           <div
-            className="animate-fade-up mt-9 flex flex-col gap-3 sm:flex-row"
+            className="animate-fade-up mt-8 flex flex-col gap-3 sm:flex-row"
             style={revealDelay(1100)}
           >
             <ButtonLink href="/projects" size="lg">
@@ -134,7 +170,7 @@ const Banner = () => {
             className="animate-fade-up mt-9 flex flex-wrap items-center gap-3"
             style={revealDelay(1300)}
           >
-            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
+            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
               Find me on
             </span>
             <span aria-hidden="true" className="h-px w-6 bg-line" />

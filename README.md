@@ -1,8 +1,8 @@
 # Asif Ali — Portfolio
 
 Personal portfolio for Asif Ali, a full-stack software engineer in Dhaka. It
-presents eight deployed projects, the engineering decisions behind the flagship
-ones, a résumé, and a way to get in touch.
+presents four deployed full-stack projects, the engineering decisions behind
+them, a résumé, and a way to get in touch.
 
 Live: set `NEXT_PUBLIC_SITE_URL` to your domain, or open the Vercel deployment.
 
@@ -22,7 +22,7 @@ Live: set `NEXT_PUBLIC_SITE_URL` to your domain, or open the Vercel deployment.
 | --- | --- |
 | `/` | Hero, flagship projects, experience timeline, capabilities, learning, CTA |
 | `/about` | Positioning, quick facts, education |
-| `/projects` | Full-stack and other projects, grouped |
+| `/projects` | All full-stack projects |
 | `/projects/[slug]` | Case study: overview, problem, features, implementation, impact, decisions |
 | `/skills` | Primary stack plus grouped skills |
 | `/resume` | On-page résumé and PDF download |
@@ -77,8 +77,8 @@ src/app/
 
 Content lives in data files:
 
-- `src/app/data/projects.ts` — the eight projects, their tech, metrics, and
-  case-study copy. Case studies read from here.
+- `src/app/data/projects.ts` — the four full-stack projects, their tech,
+  metrics, and case-study copy. Case studies read from here.
 - `src/app/data/site.ts` — name, role, contact details, social URLs, and the
   canonical site URL.
 

@@ -42,7 +42,7 @@ export const buttonArrow =
 
 /**
  * Shared project grid. Every project listing (home + /projects) uses it so the
- * cards keep exactly the same size and stay in a compact, centred column.
+ * flagship cards keep the same generous size and stay in a centred two-column
+ * layout on tablet and up.
  */
-export const projectGrid =
-  "mx-auto grid max-w-4xl gap-4 sm:grid-cols-2 lg:grid-cols-3";
+export const projectGrid = "mx-auto grid max-w-5xl gap-6 sm:grid-cols-2";

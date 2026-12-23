@@ -55,7 +55,7 @@ export default function PageHeader({
           </p>
 
           {meta.length > 0 ? (
-            <ul className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-muted">
+            <ul className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
               {meta.map((item) => (
                 <li key={item} className="flex items-center gap-2">
                   <span

@@ -7,6 +7,8 @@ interface PageMetadataInput {
   description: string;
   /** Route path used for the canonical URL and `og:url`, e.g. `/projects`. */
   path: string;
+  /** Optional social preview image; falls back to the root generated image. */
+  image?: { url: string; width?: number; height?: number; alt?: string };
 }
 
 /**
@@ -17,8 +19,10 @@ export function pageMetadata({
   title,
   description,
   path,
+  image,
 }: PageMetadataInput): Metadata {
   const fullTitle = `${title} | ${site.name}`;
+  const images = image ? [image] : undefined;
 
   return {
     title,
@@ -31,11 +35,13 @@ export function pageMetadata({
       description,
       siteName: site.name,
       locale: "en_US",
+      ...(images ? { images } : {}),
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description,
+      ...(images ? { images: images.map((item) => item.url) } : {}),
     },
   };
 }

@@ -76,7 +76,7 @@ export default function ConnectCTA() {
 
             <div className="mt-8 border-t border-line/70 pt-5">
               <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-                <span className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-muted">
+                <span className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-muted">
                   Find me on
                 </span>
 

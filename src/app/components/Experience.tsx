@@ -52,19 +52,6 @@ const milestones: Milestone[] = [
     projects: ["booknook", "wanderlust"],
   },
   {
-    period: "Sep – Oct 2026",
-    title: "First deployed applications",
-    role: "Solo developer — interface, state, and data presentation",
-    summary:
-      "Four API-driven and client-side apps shipped to production, focused on responsive UI, data presentation, and predictable client state.",
-    points: [
-      "Bazar Dor and Bangla News 24 render category, listing, and detail routes from a REST API.",
-      "FitLog persists a daily plan and saved workouts in localStorage behind a React Context.",
-      "Book Vibe keeps reading and wish lists in sync across pages with Recharts statistics.",
-    ],
-    projects: ["bazar-dor", "bangla-news-24", "fitlog", "book-vibe"],
-  },
-  {
     period: "Ongoing",
     title: "BSc in Computer Science & Engineering",
     role: "Asian University of Bangladesh",
@@ -91,13 +78,13 @@ export default function Experience() {
                 What I&apos;ve <span className="italic text-accent">shipped</span>
               </>
             }
-            description="A history of what I have built and what each stage added — from client-side apps to platforms with authentication, payments, and separate APIs."
+            description="A history of what I have built and what each stage added — from authenticated full-stack apps to platforms with role-based dashboards, payments, and separate APIs."
             id="experience-heading"
           />
 
           <Reveal delay={120} className="mt-8">
             <div className="rounded-2xl border border-line bg-white p-5 shadow-[0_2px_12px_-8px_rgba(20,22,16,0.3)]">
-              <p className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">
+              <p className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">
                 <span
                   aria-hidden="true"
                   className="h-1.5 w-1.5 rounded-full bg-accent"
@@ -151,12 +138,12 @@ export default function Experience() {
 
               <Reveal delay={index * 90}>
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-accent">
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">
                     {milestone.period}
                   </p>
 
                   {milestone.current ? (
-                    <span className="rounded-full border border-accent/20 bg-accent-soft px-2 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-accent">
+                    <span className="rounded-full border border-accent/20 bg-accent-soft px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">
                       Current
                     </span>
                   ) : null}

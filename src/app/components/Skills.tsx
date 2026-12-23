@@ -36,8 +36,8 @@ const categories: SkillCategory[] = [
       "TypeScript",
       "JavaScript",
       "Tailwind CSS",
-      "DaisyUI",
       "HTML & CSS",
+      "Responsive UI",
     ],
   },
   {
@@ -58,7 +58,7 @@ const categories: SkillCategory[] = [
   {
     title: "Auth & Data",
     description:
-      "Account flows, protected routes, and client-side state that stays predictable.",
+      "Account flows, protected routes, and server-side authorization across the stack.",
     Icon: ShieldCheck,
     skills: [
       "JWT Authentication",
@@ -66,8 +66,8 @@ const categories: SkillCategory[] = [
       "Next.js Proxy",
       "Protected Routes",
       "Role-based Access Control",
-      "React Context API",
-      "localStorage",
+      "Server-side Session Verification",
+      "JWKS Token Verification",
     ],
   },
   {
@@ -80,9 +80,9 @@ const categories: SkillCategory[] = [
       "GitHub",
       "VS Code",
       "Vercel",
-      "React Icons",
-      "Recharts",
-      "React Hot Toast",
+      "REST API Integration",
+      "jose",
+      "npm",
     ],
   },
 ];
@@ -118,7 +118,7 @@ export default function Skills() {
 
         <Reveal delay={80}>
           <div className="flex flex-col gap-5 border-y border-line py-7 lg:flex-row lg:items-center lg:gap-12">
-            <p className="flex shrink-0 items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-accent">
+            <p className="flex shrink-0 items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">
               <span
                 aria-hidden="true"
                 className="h-1.5 w-1.5 rounded-full bg-accent"
@@ -174,7 +174,7 @@ export default function Skills() {
                       {description}
                     </p>
 
-                    <p className="mt-4 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-muted/80">
+                    <p className="mt-4 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-muted/80">
                       {String(skills.length).padStart(2, "0")} skills
                     </p>
                   </div>

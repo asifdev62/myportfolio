@@ -20,7 +20,7 @@ export default function LatestProjects() {
               Flagship <span className="italic text-accent">projects</span>
             </>
           }
-          description="Three full-stack applications I built end to end — each with a live demo, source code, and a case study covering the decisions behind it."
+          description="Two flagship full-stack applications I built end to end — each with a live demo, source code, and a case study covering the decisions behind it."
           id="latest-projects-heading"
           className="mb-12"
         />

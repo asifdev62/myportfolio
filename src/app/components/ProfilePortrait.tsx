@@ -49,12 +49,12 @@ export default function ProfilePortrait({
             <p className="font-display text-2xl leading-none [text-shadow:0_1px_12px_rgba(0,0,0,0.45)]">
               Asif Ali
             </p>
-            <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-white/80 [text-shadow:0_1px_8px_rgba(0,0,0,0.5)]">
+            <p className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-white/80 [text-shadow:0_1px_8px_rgba(0,0,0,0.5)]">
               Full-stack developer
             </p>
           </div>
 
-          <span className="rounded-full border border-white/30 bg-white/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] backdrop-blur-sm">
+          <span className="rounded-full border border-white/30 bg-white/10 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] backdrop-blur-sm">
             Dhaka, BD
           </span>
         </div>

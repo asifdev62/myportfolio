@@ -49,7 +49,7 @@ export default function Footer() {
           <p className="font-display text-2xl leading-none text-white">
             Asif Ali
           </p>
-          <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-accent-soft">
+          <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.18em] text-accent-soft">
             {site.role}
           </p>
           <p className="mt-4 max-w-xs text-sm leading-7 text-white/50">
@@ -59,7 +59,7 @@ export default function Footer() {
         </div>
 
         <nav aria-label="Footer">
-          <h2 className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-white">
+          <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-white">
             Quick links
           </h2>
           <ul className="mt-4 space-y-2">
@@ -77,7 +77,7 @@ export default function Footer() {
         </nav>
 
         <div>
-          <h2 className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-white">
+          <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-white">
             Connect
           </h2>
           <div className="mt-4 flex items-center gap-3">
