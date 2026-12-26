@@ -22,7 +22,7 @@ export default function Projects() {
               Full-stack <span className="italic text-accent">projects</span>
             </>
           }
-          description="Four deployed applications, each pairing a Next.js App Router frontend with a separate Express API and MongoDB. Every project links to its live demo, source code, and an in-depth case study."
+          description="Five deployed applications, each pairing a Next.js App Router frontend with a separate Express API and MongoDB. Every project links to its live demo, source code, and an in-depth case study."
           meta={[
             `${String(projects.length).padStart(2, "0")} projects`,
             `${String(fullStackProjects.length).padStart(2, "0")} full-stack`,

@@ -48,6 +48,71 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: "krishihaat",
+    year: "2026",
+    role: "Solo developer — data model, API, auth, payments, deployment",
+    name: "KrishiHaat",
+    alternateName: "Farm-to-Home Harvest Pre-Order Platform",
+    tagline:
+      "A full-stack farm-to-home marketplace where farmers connect directly with consumers to pre-order harvest batches, track orders, and pay online.",
+    summary:
+      "A full-stack farm-to-home marketplace that connects farmers directly with consumers through harvest pre-orders, order tracking, role-based dashboards, and SSLCommerz payments.",
+    overview:
+      "KrishiHaat is a full-stack farm-to-home marketplace built with the Next.js App Router and a separate Express.js API. Consumers browse agricultural products, explore harvest batches, pre-order upcoming harvests, manage their orders, and pay through an integrated payment gateway. Farmers, operators, and administrators each get a dedicated dashboard: operators manage dynamic crops and harvest batches, orders move through the platform for tracking, and admins manage users and transactions. Better Auth handles role-based authentication for Buyers, Operators, and Admins, Mongoose models the data in MongoDB, and SSLCommerz Sandbox powers payments.",
+    problem:
+      "Farmers often depend on middlemen and informal channels to sell what they grow, while consumers have little visibility into where their produce comes from or when it will be harvested. KrishiHaat connects both sides directly: farmers list upcoming harvest batches, buyers pre-order them in advance, and role-based dashboards keep crop management, orders, payments, and platform administration in one place.",
+    features: [
+      "Role-based authentication for Buyers, Operators, and Admins",
+      "Dynamic crop and harvest batch management",
+      "Harvest pre-order and order tracking",
+      "SSLCommerz Sandbox payment integration",
+      "Separate dashboards for Buyers, Operators, and Admins",
+      "User and transaction management",
+      "Responsive and user-friendly interface",
+      "Separate Express.js REST API backed by MongoDB",
+    ],
+    tech: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Mongoose",
+      "Better Auth",
+      "SSLCommerz",
+      "Role-based Access Control",
+    ],
+    implementation:
+      "Split across two repositories: a Next.js App Router frontend that holds the public product and harvest browsing routes, the Buyer, Operator, and Admin dashboards, and the payment flow, and an Express.js backend that owns the REST API, Mongoose models, and database operations. The frontend reads and writes crops, harvest batches, orders, and admin actions through the API and gates each dashboard with Better Auth role-based authentication. Buyers pre-order harvest batches and pay through SSLCommerz Sandbox, operators manage crops, batches, and orders from their dashboard, and admins manage users and transactions, with all records stored in MongoDB through Mongoose.",
+    decisions: [
+      "Kept the frontend and backend in separate repositories so the Next.js app and the Express API can be developed and deployed independently.",
+      "Used role-based authentication with Better Auth so Buyer, Operator, and Admin dashboards are gated by role rather than by being signed in alone.",
+      "Modelled crops, harvest batches, orders, users, and transactions with Mongoose so pre-orders and payments stay tied to the harvest batch being sold.",
+      "Integrated SSLCommerz Sandbox so the payment flow could be built and tested end to end before moving to live credentials.",
+    ],
+    metrics: [
+      { label: "Role-based dashboards", value: "3" },
+      { label: "Repositories", value: "2" },
+      { label: "Payments", value: "SSLCommerz" },
+      { label: "Database", value: "MongoDB" },
+    ],
+    challenges: [
+      "Wiring the SSLCommerz Sandbox flow into pre-orders so a payment is tied to the right order and harvest batch.",
+      "Gating three dashboards by role on both the Next.js frontend and the Express API, so a signed-in user can never reach another role's data.",
+      "Keeping crop availability and harvest batch quantities consistent as buyers pre-order and operators update batches.",
+    ],
+    whatIdChange:
+      "Add automated tests around role checks and payment verification, then run lint, typecheck, and build in CI on every pull request.",
+    liveUrl: "https://krishihaat-client-five.vercel.app",
+    repoUrl: "https://github.com/asifdev62/Krishihaat-Client",
+    backendRepoUrl: "https://github.com/asifdev62/Krishihaat-Server",
+    image: "/krishihaat.png",
+    imageWidth: 1877,
+    imageHeight: 882,
+  },
+  {
     slug: "hireloop",
     year: "2026",
     role: "Solo developer — data model, API, auth, payments, deployment",
@@ -307,6 +372,7 @@ export const projects: Project[] = [
  * backend repository, in display order.
  */
 export const fullStackProjectSlugs = [
+  "krishihaat",
   "hireloop",
   "mentorlagbe",
   "booknook",
@@ -318,7 +384,7 @@ export const fullStackProjects: Project[] = fullStackProjectSlugs
   .filter((project): project is Project => project !== undefined);
 
 /** The two flagship builds featured on the homepage. */
-export const latestProjectSlugs = ["hireloop", "mentorlagbe"] as const;
+export const latestProjectSlugs = ["krishihaat", "hireloop"] as const;
 
 export const latestProjects: Project[] = latestProjectSlugs
   .map((slug) => projects.find((project) => project.slug === slug))

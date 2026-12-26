@@ -149,7 +149,7 @@ export default function About() {
 
                   <div className="mt-5 space-y-5 text-base leading-8 text-muted sm:text-lg">
                     <p>
-                      Across four deployed full-stack projects I have worked
+                      Across five deployed full-stack projects I have worked
                       with TypeScript, React, and Next.js on the frontend and
                       Node.js, Express, and MongoDB behind them. I care about
                       type-safe code, server-side authorization, and interfaces
